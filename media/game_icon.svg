@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b5e20"/>
+      <stop offset="50%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#003300"/>
+    </linearGradient>
+    <radialGradient id="sunburst" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#ffeb3b" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#ffc107" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2e7d32" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldShears" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="40%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#ff8f00"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="90" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="200" r="220" fill="url(#sunburst)"/>
+
+  <!-- Sun Rays -->
+  <g opacity="0.15" stroke="#ffffff" stroke-width="12">
+    <line x1="256" y1="200" x2="256" y2="0"/>
+    <line x1="256" y1="200" x2="456" y2="50"/>
+    <line x1="256" y1="200" x2="512" y2="200"/>
+    <line x1="256" y1="200" x2="456" y2="350"/>
+    <line x1="256" y1="200" x2="56" y2="50"/>
+    <line x1="256" y1="200" x2="0" y2="200"/>
+    <line x1="256" y1="200" x2="56" y2="350"/>
+  </g>
+
+  <!-- Grass Hills -->
+  <path d="M-20 420 Q120 340 256 360 T532 380 L532 532 L-20 532 Z" fill="#43a047"/>
+  <path d="M-20 460 Q180 390 340 430 T532 420 L532 532 L-20 532 Z" fill="#1b5e20"/>
+
+  <!-- Glowing Golden Shears Icon -->
+  <g transform="translate(256, 210) rotate(-25)" filter="url(#glow)">
+    <!-- Blade 1 -->
+    <path d="M-20 -110 Q-30 -20 0 10 Q30 -20 20 -110 Z" fill="url(#goldShears)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Blade 2 -->
+    <path d="M20 -110 Q30 -20 0 10 Q-30 -20 -20 -110 Z" fill="url(#goldShears)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Pivot Pin -->
+    <circle cx="0" cy="10" r="14" fill="#ffffff" stroke="#ff8f00" stroke-width="4"/>
+    <!-- Handles -->
+    <path d="M-10 18 Q-50 70 -35 110 Q-20 130 5 100 Q-15 70 -5 20 Z" fill="#e53935" stroke="#ffffff" stroke-width="3"/>
+    <path d="M10 18 Q50 70 35 110 Q20 130 -5 100 Q15 70 5 20 Z" fill="#e53935" stroke="#ffffff" stroke-width="3"/>
+  </g>
+
+  <!-- Flying Coins -->
+  <g filter="url(#glow)">
+    <circle cx="120" cy="160" r="32" fill="#ffd700" stroke="#ff8f00" stroke-width="4"/>
+    <text x="120" y="172" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#fff" text-anchor="middle">$</text>
+
+    <circle cx="390" cy="140" r="26" fill="#ffd700" stroke="#ff8f00" stroke-width="4"/>
+    <text x="390" y="150" font-family="Arial, sans-serif" font-weight="900" font-size="26" fill="#fff" text-anchor="middle">$</text>
+
+    <circle cx="380" cy="280" r="20" fill="#ffd700" stroke="#ff8f00" stroke-width="3"/>
+    <text x="380" y="288" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">$</text>
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="36" y="400" width="440" height="84" rx="24" fill="#111827" opacity="0.9" stroke="#ffd700" stroke-width="4"/>
+  <text x="256" y="442" font-family="'Impact', 'Arial Black', sans-serif" font-weight="900" font-size="36" fill="#76ff03" text-anchor="middle" letter-spacing="1">LAWN LEGENDS</text>
+  <text x="256" y="472" font-family="'Arial', sans-serif" font-weight="800" font-size="18" fill="#ffeb3b" text-anchor="middle" letter-spacing="3">GRASS TO CASH</text>
+</svg>

@@ -1,0 +1,4822 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">Config</string>
+      </Properties>
+      <Item class="ModuleScript" referent="2">
+        <Properties>
+          <string name="Name">GameConfig</string>
+          <string name="Source"><![CDATA[local GameConfig = {}
+
+-- Tools progression
+GameConfig.Tools = {
+    [1] = {
+        Id = 1,
+        Name = "Basic Scissors",
+        Power = 1,
+        Cooldown = 0.55,
+        Range = 9,
+        Cost = 0,
+        Description = "Precision cutting for beginner lawn legends.",
+        Color = Color3.fromRGB(200, 200, 200),
+        ModelName = "Scissors"
+    },
+    [2] = {
+        Id = 2,
+        Name = "Garden Shears",
+        Power = 2,
+        Cooldown = 0.48,
+        Range = 10,
+        Cost = 150,
+        Description = "Snips through tall blades with double the efficiency.",
+        Color = Color3.fromRGB(220, 100, 80),
+        ModelName = "Shears"
+    },
+    [3] = {
+        Id = 3,
+        Name = "Grass Sickle",
+        Power = 5,
+        Cooldown = 0.42,
+        Range = 12,
+        Cost = 600,
+        Description = "Curved steel sweeps clean swathes of green.",
+        Color = Color3.fromRGB(180, 180, 210),
+        ModelName = "Sickle"
+    },
+    [4] = {
+        Id = 4,
+        Name = "Manual Push Mower",
+        Power = 12,
+        Cooldown = 0.38,
+        Range = 14,
+        Cost = 2500,
+        Description = "Spins blades as you push, mowing down rows at once.",
+        Color = Color3.fromRGB(70, 160, 220),
+        ModelName = "PushMower"
+    },
+    [5] = {
+        Id = 5,
+        Name = "Electric Mower",
+        Power = 28,
+        Cooldown = 0.32,
+        Range = 16,
+        Cost = 9000,
+        Description = "High-RPM brushless motor shreds grass effortlessly.",
+        Color = Color3.fromRGB(80, 220, 120),
+        ModelName = "ElectricMower"
+    },
+    [6] = {
+        Id = 6,
+        Name = "Gas-Powered Mower",
+        Power = 65,
+        Cooldown = 0.28,
+        Range = 19,
+        Cost = 30000,
+        Description = "Roaring engine delivers industrial lawn-clearing power.",
+        Color = Color3.fromRGB(240, 130, 40),
+        ModelName = "GasMower"
+    },
+    [7] = {
+        Id = 7,
+        Name = "Riding Lawn Mower",
+        Power = 150,
+        Cooldown = 0.24,
+        Range = 22,
+        Cost = 100000,
+        Description = "Sit in comfort while mulching huge swathes of land.",
+        Color = Color3.fromRGB(230, 60, 60),
+        ModelName = "RidingMower"
+    },
+    [8] = {
+        Id = 8,
+        Name = "Zero-Turn Pro Mower",
+        Power = 350,
+        Cooldown = 0.20,
+        Range = 26,
+        Cost = 350000,
+        Description = "Zero radius turning for surgical, hyper-fast harvesting.",
+        Color = Color3.fromRGB(255, 215, 0),
+        ModelName = "ZeroTurnMower"
+    },
+    [9] = {
+        Id = 9,
+        Name = "Industrial Harvester",
+        Power = 800,
+        Cooldown = 0.16,
+        Range = 30,
+        Cost = 1200000,
+        Description = "Massive titanium rotary drums vacuum up entire fields.",
+        Color = Color3.fromRGB(150, 70, 220),
+        ModelName = "IndustrialMower"
+    },
+    [10] = {
+        Id = 10,
+        Name = "Ultimate Lawn Machine",
+        Power = 2000,
+        Cooldown = 0.12,
+        Range = 36,
+        Cost = 5000000,
+        Description = "Cosmic anti-matter blades disintegrate grass at lightspeed.",
+        Color = Color3.fromRGB(60, 240, 255),
+        ModelName = "UltimateMachine"
+    }
+}
+
+-- Backpacks progression
+GameConfig.Backpacks = {
+    [1] = {
+        Id = 1,
+        Name = "Small Starter Bag",
+        Capacity = 25,
+        Cost = 0,
+        Description = "A light canvas pouch for starter cuttings.",
+        Color = Color3.fromRGB(160, 120, 80)
+    },
+    [2] = {
+        Id = 2,
+        Name = "Garden Backpack",
+        Capacity = 75,
+        Cost = 120,
+        Description = "Sturdy straps with triple the grass storage.",
+        Color = Color3.fromRGB(90, 170, 90)
+    },
+    [3] = {
+        Id = 3,
+        Name = "Collector Backpack",
+        Capacity = 200,
+        Cost = 500,
+        Description = "Reinforced side pockets for high-capacity collection.",
+        Color = Color3.fromRGB(70, 130, 210)
+    },
+    [4] = {
+        Id = 4,
+        Name = "Large Grass Bag",
+        Capacity = 500,
+        Cost = 1800,
+        Description = "Heavy-duty canvas woven to hold massive bundles.",
+        Color = Color3.fromRGB(210, 150, 60)
+    },
+    [5] = {
+        Id = 5,
+        Name = "Professional Backpack",
+        Capacity = 1200,
+        Cost = 6500,
+        Description = "Hydraulic compression unit packs tons into one bag.",
+        Color = Color3.fromRGB(220, 70, 70)
+    },
+    [6] = {
+        Id = 6,
+        Name = "Industrial Grass Container",
+        Capacity = 3000,
+        Cost = 25000,
+        Description = "Pressurized titanium canister for commercial jobs.",
+        Color = Color3.fromRGB(140, 70, 200)
+    },
+    [7] = {
+        Id = 7,
+        Name = "Mega Grass Tank",
+        Capacity = 7500,
+        Cost = 100000,
+        Description = "Hyper-dense quantum storage holds a whole forest.",
+        Color = Color3.fromRGB(255, 180, 20)
+    },
+    [8] = {
+        Id = 8,
+        Name = "Ultimate Grass Storage",
+        Capacity = 20000,
+        Cost = 450000,
+        Description = "Bottomless pocket dimension of infinite grass.",
+        Color = Color3.fromRGB(40, 230, 230)
+    }
+}
+
+-- Character upgrades
+GameConfig.Upgrades = {
+    MovementSpeed = {
+        Id = "MovementSpeed",
+        Name = "Movement Speed",
+        MaxLevel = 10,
+        BaseCost = 80,
+        CostMultiplier = 1.7,
+        BaseValue = 16,
+        Increment = 2,
+        Unit = " Studs/s",
+        Description = "Sprint faster across the vast lawns."
+    },
+    BackpackCapacity = {
+        Id = "BackpackCapacity",
+        Name = "Extra Capacity",
+        MaxLevel = 15,
+        BaseCost = 120,
+        CostMultiplier = 1.6,
+        BaseValue = 0,
+        Increment = 20, -- % bonus to base backpack
+        Unit = "%",
+        Description = "Expand total grass storage capacity."
+    },
+    CuttingSpeed = {
+        Id = "CuttingSpeed",
+        Name = "Cutting Speed",
+        MaxLevel = 10,
+        BaseCost = 150,
+        CostMultiplier = 1.75,
+        BaseValue = 0,
+        Increment = 5, -- % reduction in cooldown
+        Unit = "% Faster",
+        Description = "Decrease tool swing and mow cooldown."
+    },
+    CuttingPower = {
+        Id = "CuttingPower",
+        Name = "Cutting Power",
+        MaxLevel = 10,
+        BaseCost = 180,
+        CostMultiplier = 1.8,
+        BaseValue = 0,
+        Increment = 25, -- % bonus grass per cut
+        Unit = "% More",
+        Description = "Harvest additional grass with each stroke."
+    },
+    CuttingRange = {
+        Id = "CuttingRange",
+        Name = "Cutting Range",
+        MaxLevel = 8,
+        BaseCost = 250,
+        CostMultiplier = 1.85,
+        BaseValue = 0,
+        Increment = 15, -- % range expansion
+        Unit = "% Range",
+        Description = "Widen your harvesting aura."
+    }
+}
+
+-- Zones progression
+GameConfig.Zones = {
+    [1] = {
+        Id = 1,
+        Key = "Zone1",
+        Name = "Starter Garden",
+        Cost = 0,
+        ValueMultiplier = 1,
+        RespawnTime = 3.5,
+        ThemeColor = Color3.fromRGB(95, 195, 80),
+        GrassColor = Color3.fromRGB(85, 175, 70),
+        GatePosition = Vector3.new(0, 0, 0),
+        CenterPosition = Vector3.new(0, 0, 75)
+    },
+    [2] = {
+        Id = 2,
+        Key = "Zone2",
+        Name = "Countryside Fields",
+        Cost = 500,
+        ValueMultiplier = 2.5,
+        RespawnTime = 4.0,
+        ThemeColor = Color3.fromRGB(220, 180, 60),
+        GrassColor = Color3.fromRGB(170, 200, 60),
+        GatePosition = Vector3.new(150, 0, 0),
+        CenterPosition = Vector3.new(250, 0, 0)
+    },
+    [3] = {
+        Id = 3,
+        Key = "Zone3",
+        Name = "Tropical Garden",
+        Cost = 5000,
+        ValueMultiplier = 6,
+        RespawnTime = 4.5,
+        ThemeColor = Color3.fromRGB(40, 210, 160),
+        GrassColor = Color3.fromRGB(30, 185, 130),
+        GatePosition = Vector3.new(-150, 0, 0),
+        CenterPosition = Vector3.new(-250, 0, 0)
+    },
+    [4] = {
+        Id = 4,
+        Key = "Zone4",
+        Name = "Royal Gardens",
+        Cost = 25000,
+        ValueMultiplier = 15,
+        RespawnTime = 5.0,
+        ThemeColor = Color3.fromRGB(160, 90, 230),
+        GrassColor = Color3.fromRGB(130, 70, 190),
+        GatePosition = Vector3.new(0, 0, 220),
+        CenterPosition = Vector3.new(0, 0, 320)
+    },
+    [5] = {
+        Id = 5,
+        Key = "Zone5",
+        Name = "Industrial Grounds",
+        Cost = 100000,
+        ValueMultiplier = 40,
+        RespawnTime = 5.5,
+        ThemeColor = Color3.fromRGB(240, 140, 40),
+        GrassColor = Color3.fromRGB(180, 130, 50),
+        GatePosition = Vector3.new(200, 0, 220),
+        CenterPosition = Vector3.new(300, 0, 320)
+    },
+    [6] = {
+        Id = 6,
+        Key = "Zone6",
+        Name = "Magical Grassland",
+        Cost = 500000,
+        ValueMultiplier = 100,
+        RespawnTime = 6.0,
+        ThemeColor = Color3.fromRGB(60, 230, 255),
+        GrassColor = Color3.fromRGB(50, 190, 240),
+        GatePosition = Vector3.new(-200, 0, 220),
+        CenterPosition = Vector3.new(-300, 0, 320)
+    }
+}
+
+-- Grass varieties
+GameConfig.GrassVarieties = {
+    Normal = {
+        Name = "Normal Grass",
+        Multiplier = 1,
+        Weight = 75,
+        ColorMod = Color3.fromRGB(0, 0, 0),
+        Particle = false
+    },
+    Thick = {
+        Name = "Thick Grass",
+        Multiplier = 2,
+        Weight = 16,
+        ColorMod = Color3.fromRGB(20, -20, -10),
+        Particle = false
+    },
+    Golden = {
+        Name = "Golden Grass",
+        Multiplier = 6,
+        Weight = 7,
+        ColorOverride = Color3.fromRGB(255, 215, 30),
+        Particle = "GoldSparkles",
+        Announce = false
+    },
+    Magical = {
+        Name = "Rainbow Grass",
+        Multiplier = 20,
+        Weight = 2,
+        ColorOverride = Color3.fromRGB(255, 80, 230),
+        Particle = "RainbowGlow",
+        Announce = true
+    }
+}
+
+-- Pets system
+GameConfig.Pets = {
+    Rabbit = {
+        Id = "Rabbit",
+        Name = "Little Rabbit",
+        Rarity = "Common",
+        Chance = 50,
+        CoinBonus = 0.20,
+        SpeedBonus = 0.10,
+        CapacityBonus = 0,
+        Color = Color3.fromRGB(240, 230, 220)
+    },
+    GardenCat = {
+        Id = "GardenCat",
+        Name = "Garden Cat",
+        Rarity = "Uncommon",
+        Chance = 30,
+        CoinBonus = 0.40,
+        SpeedBonus = 0.15,
+        CapacityBonus = 0.10,
+        Color = Color3.fromRGB(230, 160, 80)
+    },
+    GoldenBee = {
+        Id = "GoldenBee",
+        Name = "Golden Bee",
+        Rarity = "Rare",
+        Chance = 14,
+        CoinBonus = 0.75,
+        SpeedBonus = 0.20,
+        CapacityBonus = 0.25,
+        Color = Color3.fromRGB(255, 210, 40)
+    },
+    GrassDragon = {
+        Id = "GrassDragon",
+        Name = "Grass Dragon",
+        Rarity = "Epic",
+        Chance = 5,
+        CoinBonus = 1.50,
+        SpeedBonus = 0.30,
+        CapacityBonus = 0.50,
+        Color = Color3.fromRGB(60, 220, 110)
+    },
+    MagicalDeer = {
+        Id = "MagicalDeer",
+        Name = "Magical Deer",
+        Rarity = "Legendary",
+        Chance = 1,
+        CoinBonus = 3.00,
+        SpeedBonus = 0.50,
+        CapacityBonus = 1.00,
+        Color = Color3.fromRGB(180, 100, 255)
+    }
+}
+
+GameConfig.EggCost = 1000
+GameConfig.MaxEquippedPets = 3
+
+-- Quests
+GameConfig.Quests = {
+    [1] = {
+        Id = 1,
+        Title = "First Harvest",
+        Description = "Cut 50 pieces of grass",
+        Type = "CutGrass",
+        Target = 50,
+        RewardCoins = 350
+    },
+    [2] = {
+        Id = 2,
+        Title = "Yard Master",
+        Description = "Cut 250 pieces of grass",
+        Type = "CutGrass",
+        Target = 250,
+        RewardCoins = 1500
+    },
+    [3] = {
+        Id = 3,
+        Title = "Cash in the Bag",
+        Description = "Sell collected grass 5 times",
+        Type = "SellTimes",
+        Target = 5,
+        RewardCoins = 800
+    },
+    [4] = {
+        Id = 4,
+        Title = "Golden Sight",
+        Description = "Cut 3 Golden Grass patches",
+        Type = "CutGolden",
+        Target = 3,
+        RewardCoins = 4000
+    },
+    [5] = {
+        Id = 5,
+        Title = "Upgraded Lawn Care",
+        Description = "Purchase 3 character upgrades",
+        Type = "BuyUpgrades",
+        Target = 3,
+        RewardCoins = 2500
+    },
+    [6] = {
+        Id = 6,
+        Title = "Big Earner",
+        Description = "Accumulate 10,000 total coins earned",
+        Type = "TotalCoins",
+        Target = 10000,
+        RewardCoins = 6000
+    }
+}
+
+-- Daily Rewards (7-day track)
+GameConfig.DailyRewards = {
+    [1] = { Day = 1, Coins = 500, Pet = nil },
+    [2] = { Day = 2, Coins = 1500, Pet = nil },
+    [3] = { Day = 3, Coins = 4000, Pet = nil },
+    [4] = { Day = 4, Coins = 10000, Pet = nil },
+    [5] = { Day = 5, Coins = 25000, Pet = nil },
+    [6] = { Day = 6, Coins = 75000, Pet = nil },
+    [7] = { Day = 7, Coins = 250000, Pet = "Rabbit" }
+}
+
+-- Rebirth configuration
+GameConfig.Rebirth = {
+    BaseCost = 100000,
+    CostMultiplier = 2.5,
+    MultiplierPerRebirth = 1.0, -- +100% per rebirth (Rebirth 1 = 2x, Rebirth 2 = 3x)
+    RebirthPointPerLevel = 1
+}
+
+return GameConfig
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="3">
+      <Properties>
+        <string name="Name">Modules</string>
+      </Properties>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">FormatNumber</string>
+          <string name="Source"><![CDATA[local FormatNumber = {}
+
+local SUFFIXES = {"", "K", "M", "B", "T", "Qa", "Qi"}
+
+function FormatNumber.Format(val: number): string
+    if not val or val == 0 then return "0" end
+    if val < 0 then return "-" .. FormatNumber.Format(-val) end
+    if val < 1000 then return string.format("%d", math.floor(val)) end
+
+    local exp = math.floor(math.log10(val) / 3)
+    if exp > #SUFFIXES - 1 then exp = #SUFFIXES - 1 end
+
+    local scaled = val / (10 ^ (exp * 3))
+    if scaled >= 100 then
+        return string.format("%.0f%s", scaled, SUFFIXES[exp + 1])
+    elseif scaled >= 10 then
+        return string.format("%.1f%s", scaled, SUFFIXES[exp + 1])
+    else
+        return string.format("%.2f%s", scaled, SUFFIXES[exp + 1])
+    end
+end
+
+function FormatNumber.FormatWithCommas(amount: number): string
+    local formatted = tostring(math.floor(amount))
+    while true do  
+        local k
+        formatted, k = string.gsub(formatted, "^(-?%d+)(%d%d%d)", '%1,%2')
+        if k == 0 then break end
+    end
+    return formatted
+end
+
+return FormatNumber
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">SoundManager</string>
+          <string name="Source"><![CDATA[local SoundService = game:GetService("SoundService")
+
+local SoundManager = {}
+
+local SOUND_IDS = {
+    CutGrass = "rbxasset://sounds/action_swipe.mp3",
+    CutGrass2 = "rbxasset://sounds/action_swipe.mp3",
+    CutHeavy = "rbxasset://sounds/action_swipe.mp3",
+    SellChime = "rbxasset://sounds/electronicpingshort.wav",
+    BuyUpgrade = "rbxasset://sounds/button_press.mp3",
+    DailyReward = "rbxasset://sounds/bell.wav",
+    QuestComplete = "rbxasset://sounds/bell.wav",
+    HatchEgg = "rbxasset://sounds/electronicpingshort.wav",
+    RebirthFanfare = "rbxasset://sounds/victory.mp3",
+    UnlockZone = "rbxasset://sounds/bell.wav",
+    ButtonClick = "rbxasset://sounds/button_press.mp3",
+    BackgroundMusic = "rbxassetid://1843404009" -- Peaceful Simulator Melody
+}
+
+local soundInstances = {}
+
+for name, id in pairs(SOUND_IDS) do
+    local s = Instance.new("Sound")
+    s.Name = name
+    s.SoundId = id
+    s.Volume = (name == "BackgroundMusic") and 0.25 or 0.5
+    s.Looped = (name == "BackgroundMusic")
+    s.Parent = SoundService
+    soundInstances[name] = s
+end
+
+-- Auto-start background music
+task.spawn(function()
+    task.wait(1)
+    local bgm = soundInstances["BackgroundMusic"]
+    if bgm then
+        pcall(function()
+            bgm:Play()
+        end)
+    end
+end)
+
+function SoundManager.Play(soundName)
+    local s = soundInstances[soundName]
+    if s then
+        pcall(function()
+            s.PlaybackSpeed = 1.0 + (math.random(-5, 5) / 100)
+            s:Play()
+        end)
+    end
+end
+
+function SoundManager.SetMusicVolume(vol)
+    local bgm = soundInstances["BackgroundMusic"]
+    if bgm then
+        bgm.Volume = math.clamp(vol, 0, 1)
+    end
+end
+
+return SoundManager
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="6">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="7">
+      <Properties>
+        <string name="Name">ServerMain</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ServerScriptService = game:GetService("ServerScriptService")
+local services = ServerScriptService:WaitForChild("Services")
+
+-- 1. Core Foundation Services (Network, Assets, Map & Atmosphere)
+local NetworkService = require(services:WaitForChild("NetworkService"))
+local AssetBuilderService = require(services:WaitForChild("AssetBuilderService"))
+local MapService = require(services:WaitForChild("MapService"))
+local AtmosphereService = require(services:WaitForChild("AtmosphereService"))
+
+NetworkService:Init()
+AssetBuilderService:Init()
+MapService:Init()
+AtmosphereService:Init()
+
+-- 2. Gameplay Services
+local DataService = require(services:WaitForChild("DataService"))
+local EquipmentService = require(services:WaitForChild("EquipmentService"))
+local QuestService = require(services:WaitForChild("QuestService"))
+local GrassService = require(services:WaitForChild("GrassService"))
+local SellingService = require(services:WaitForChild("SellingService"))
+local ShopService = require(services:WaitForChild("ShopService"))
+local UpgradeService = require(services:WaitForChild("UpgradeService"))
+local ZoneService = require(services:WaitForChild("ZoneService"))
+local PetService = require(services:WaitForChild("PetService"))
+local DailyRewardService = require(services:WaitForChild("DailyRewardService"))
+local RebirthService = require(services:WaitForChild("RebirthService"))
+local LeaderboardService = require(services:WaitForChild("LeaderboardService"))
+
+-- Initialize all gameplay services
+QuestService:Init()
+GrassService:Init()
+SellingService:Init()
+ShopService:Init()
+UpgradeService:Init()
+ZoneService:Init()
+PetService:Init()
+DailyRewardService:Init()
+RebirthService:Init()
+LeaderboardService:Init()
+
+print("[ServerMain] All 16 Lawn Legends Core & Gameplay Services initialized successfully!")
+
+local function onPlayerAdded(player)
+    local data = DataService:Load(player)
+    
+    player.CharacterAdded:Connect(function(char)
+        char:WaitForChild("HumanoidRootPart")
+        task.wait(0.2)
+        EquipmentService:ApplyEquipment(player, data)
+    end)
+    
+    if player.Character then
+        EquipmentService:ApplyEquipment(player, data)
+    end
+end
+
+local function onPlayerRemoving(player)
+    DataService:Remove(player)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+for _, p in ipairs(Players:GetPlayers()) do
+    task.spawn(function()
+        onPlayerAdded(p)
+    end)
+end
+
+task.spawn(function()
+    while true do
+        task.wait(60)
+        for _, p in ipairs(Players:GetPlayers()) do
+            DataService:Save(p)
+        end
+    end
+end)
+
+game:BindToClose(function()
+    for _, p in ipairs(Players:GetPlayers()) do
+        DataService:Save(p)
+    end
+end)
+]]></string>
+      </Properties>
+    </Item>
+    <Item class="Folder" referent="8">
+      <Properties>
+        <string name="Name">Services</string>
+      </Properties>
+      <Item class="ModuleScript" referent="9">
+        <Properties>
+          <string name="Name">AssetBuilderService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+
+local AssetBuilderService = {}
+
+local function createPart(name, size, color, material, parent)
+    local p = Instance.new("Part")
+    p.Name = name
+    p.Size = size
+    p.Color = color
+    p.Material = material or Enum.Material.SmoothPlastic
+    p.TopSurface = Enum.SurfaceType.Smooth
+    p.BottomSurface = Enum.SurfaceType.Smooth
+    p.CanCollide = false
+    p.Anchored = false
+    p.CastShadow = true
+    p.Parent = parent
+    return p
+end
+
+local function weldParts(part0, part1, c0)
+    local w = Instance.new("WeldConstraint")
+    w.Part0 = part0
+    w.Part1 = part1
+    if c0 then
+        part1.CFrame = part0.CFrame * c0
+    end
+    w.Parent = part0
+    return w
+end
+
+function AssetBuilderService:BuildTools(toolsFolder)
+    -- 1. Scissors
+    do
+        local m = Instance.new("Model")
+        m.Name = "Scissors"
+        local handle = createPart("Handle", Vector3.new(0.3, 1.2, 0.3), Color3.fromRGB(180, 180, 190), Enum.Material.Metal, m)
+        local blade1 = createPart("BladeL", Vector3.new(0.1, 1.4, 0.4), Color3.fromRGB(220, 220, 230), Enum.Material.Metal, m)
+        local blade2 = createPart("BladeR", Vector3.new(0.1, 1.4, 0.4), Color3.fromRGB(220, 220, 230), Enum.Material.Metal, m)
+        local ring = createPart("Ring", Vector3.new(0.5, 0.4, 0.2), Color3.fromRGB(210, 50, 50), Enum.Material.Plastic, m)
+        weldParts(handle, blade1, CFrame.new(-0.1, 0.9, 0) * CFrame.Angles(0, 0, math.rad(-10)))
+        weldParts(handle, blade2, CFrame.new(0.1, 0.9, 0) * CFrame.Angles(0, 0, math.rad(10)))
+        weldParts(handle, ring, CFrame.new(0, -0.6, 0))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 2. Shears
+    do
+        local m = Instance.new("Model")
+        m.Name = "Shears"
+        local handle = createPart("Handle", Vector3.new(0.4, 1.4, 0.4), Color3.fromRGB(200, 70, 60), Enum.Material.SmoothPlastic, m)
+        local grip = createPart("Grip", Vector3.new(0.5, 0.8, 0.5), Color3.fromRGB(40, 40, 40), Enum.Material.Rubber, m)
+        local cutter = createPart("CutterHead", Vector3.new(0.2, 1.8, 0.6), Color3.fromRGB(230, 230, 240), Enum.Material.DiamondPlate, m)
+        weldParts(handle, grip, CFrame.new(0, -0.4, 0))
+        weldParts(handle, cutter, CFrame.new(0, 1.2, 0))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 3. Sickle
+    do
+        local m = Instance.new("Model")
+        m.Name = "Sickle"
+        local handle = createPart("Handle", Vector3.new(0.35, 1.6, 0.35), Color3.fromRGB(120, 75, 40), Enum.Material.Wood, m)
+        local curvedBlade = createPart("Blade", Vector3.new(0.2, 1.6, 1.2), Color3.fromRGB(200, 210, 230), Enum.Material.Metal, m)
+        local tip = createPart("Tip", Vector3.new(0.15, 0.5, 0.5), Color3.fromRGB(220, 225, 240), Enum.Material.Neon, m)
+        weldParts(handle, curvedBlade, CFrame.new(0, 1.0, 0.4) * CFrame.Angles(math.rad(25), 0, 0))
+        weldParts(curvedBlade, tip, CFrame.new(0, 0.8, 0.5))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 4. PushMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "PushMower"
+        local handle = createPart("Handle", Vector3.new(2.4, 0.3, 0.3), Color3.fromRGB(50, 50, 50), Enum.Material.Metal, m)
+        local shaftL = createPart("ShaftL", Vector3.new(0.2, 3.2, 0.2), Color3.fromRGB(70, 70, 70), Enum.Material.Metal, m)
+        local shaftR = createPart("ShaftR", Vector3.new(0.2, 3.2, 0.2), Color3.fromRGB(70, 70, 70), Enum.Material.Metal, m)
+        local deck = createPart("Deck", Vector3.new(2.8, 1.2, 2.4), Color3.fromRGB(50, 150, 230), Enum.Material.Metal, m)
+        local wheelL = createPart("WheelL", Vector3.new(0.4, 1.2, 1.2), Color3.fromRGB(30, 30, 30), Enum.Material.Rubber, m)
+        local wheelR = createPart("WheelR", Vector3.new(0.4, 1.2, 1.2), Color3.fromRGB(30, 30, 30), Enum.Material.Rubber, m)
+        weldParts(handle, shaftL, CFrame.new(-1.1, -1.4, -0.6) * CFrame.Angles(math.rad(-25), 0, 0))
+        weldParts(handle, shaftR, CFrame.new(1.1, -1.4, -0.6) * CFrame.Angles(math.rad(-25), 0, 0))
+        weldParts(handle, deck, CFrame.new(0, -2.6, -1.8))
+        weldParts(deck, wheelL, CFrame.new(-1.5, 0, 0))
+        weldParts(deck, wheelR, CFrame.new(1.5, 0, 0))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 5. ElectricMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "ElectricMower"
+        local handle = createPart("Handle", Vector3.new(2.4, 0.3, 0.3), Color3.fromRGB(40, 40, 40), Enum.Material.Rubber, m)
+        local deck = createPart("Deck", Vector3.new(3.0, 1.4, 2.6), Color3.fromRGB(50, 210, 110), Enum.Material.SmoothPlastic, m)
+        local battery = createPart("BatteryCore", Vector3.new(1.4, 0.8, 1.2), Color3.fromRGB(80, 240, 255), Enum.Material.Neon, m)
+        weldParts(handle, deck, CFrame.new(0, -2.5, -2.0))
+        weldParts(deck, battery, CFrame.new(0, 0.8, 0))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 6. GasMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "GasMower"
+        local handle = createPart("Handle", Vector3.new(2.4, 0.3, 0.3), Color3.fromRGB(30, 30, 30), Enum.Material.Metal, m)
+        local deck = createPart("Deck", Vector3.new(3.2, 1.5, 2.8), Color3.fromRGB(240, 130, 30), Enum.Material.Metal, m)
+        local engine = createPart("Engine", Vector3.new(1.6, 1.2, 1.4), Color3.fromRGB(50, 50, 55), Enum.Material.DiamondPlate, m)
+        local exhaust = createPart("Exhaust", Vector3.new(0.4, 0.8, 0.4), Color3.fromRGB(160, 160, 160), Enum.Material.Metal, m)
+        weldParts(handle, deck, CFrame.new(0, -2.5, -2.2))
+        weldParts(deck, engine, CFrame.new(0, 0.9, 0.2))
+        weldParts(engine, exhaust, CFrame.new(0.7, 0.6, -0.4))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 7. RidingMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "RidingMower"
+        local handle = createPart("Handle", Vector3.new(1.2, 1.2, 0.4), Color3.fromRGB(30, 30, 30), Enum.Material.Rubber, m)
+        local body = createPart("Chassis", Vector3.new(3.8, 2.0, 4.6), Color3.fromRGB(220, 50, 50), Enum.Material.SmoothPlastic, m)
+        local seat = createPart("Seat", Vector3.new(1.8, 1.2, 1.8), Color3.fromRGB(40, 40, 45), Enum.Material.Fabric, m)
+        local hood = createPart("Hood", Vector3.new(3.0, 1.4, 2.4), Color3.fromRGB(240, 70, 70), Enum.Material.Metal, m)
+        weldParts(handle, body, CFrame.new(0, -1.0, -1.5))
+        weldParts(body, seat, CFrame.new(0, 1.2, -0.6))
+        weldParts(body, hood, CFrame.new(0, 1.0, 1.8))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 8. ZeroTurnMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "ZeroTurnMower"
+        local handle = createPart("Handle", Vector3.new(2.0, 0.4, 0.4), Color3.fromRGB(40, 40, 40), Enum.Material.Rubber, m)
+        local body = createPart("Chassis", Vector3.new(4.2, 2.2, 4.8), Color3.fromRGB(255, 210, 20), Enum.Material.DiamondPlate, m)
+        local deck = createPart("TripleDeck", Vector3.new(5.2, 0.8, 2.6), Color3.fromRGB(30, 30, 30), Enum.Material.Metal, m)
+        weldParts(handle, body, CFrame.new(0, -1.0, -1.6))
+        weldParts(body, deck, CFrame.new(0, -0.8, 1.8))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 9. IndustrialMower
+    do
+        local m = Instance.new("Model")
+        m.Name = "IndustrialMower"
+        local handle = createPart("Handle", Vector3.new(2.4, 0.4, 0.4), Color3.fromRGB(40, 40, 45), Enum.Material.Metal, m)
+        local body = createPart("TurbineBody", Vector3.new(4.8, 2.4, 5.2), Color3.fromRGB(140, 60, 210), Enum.Material.Metal, m)
+        local drums = createPart("RotaryDrums", Vector3.new(5.6, 1.6, 2.2), Color3.fromRGB(210, 210, 230), Enum.Material.DiamondPlate, m)
+        weldParts(handle, body, CFrame.new(0, -1.2, -1.8))
+        weldParts(body, drums, CFrame.new(0, -0.6, 2.2))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+
+    -- 10. UltimateMachine
+    do
+        local m = Instance.new("Model")
+        m.Name = "UltimateMachine"
+        local handle = createPart("Handle", Vector3.new(2.4, 0.4, 0.4), Color3.fromRGB(30, 30, 40), Enum.Material.Neon, m)
+        local core = createPart("CosmicCore", Vector3.new(5.0, 2.5, 5.5), Color3.fromRGB(40, 230, 255), Enum.Material.Glass, m)
+        local ring = createPart("PlasmaRing", Vector3.new(6.2, 0.4, 6.2), Color3.fromRGB(120, 255, 240), Enum.Material.Neon, m)
+        local energyBeam = createPart("EnergyEmitter", Vector3.new(2.0, 0.8, 2.0), Color3.fromRGB(255, 255, 255), Enum.Material.Neon, m)
+        weldParts(handle, core, CFrame.new(0, -1.2, -2.0))
+        weldParts(core, ring, CFrame.new(0, 0, 0))
+        weldParts(core, energyBeam, CFrame.new(0, 1.2, 0))
+        m.PrimaryPart = handle
+        m.Parent = toolsFolder
+    end
+end
+
+function AssetBuilderService:BuildBackpacks(backpacksFolder)
+    local bpColors = {
+        Color3.fromRGB(160, 120, 80),  -- 1. Starter
+        Color3.fromRGB(90, 170, 90),   -- 2. Garden
+        Color3.fromRGB(70, 130, 210),  -- 3. Collector
+        Color3.fromRGB(210, 150, 60),  -- 4. Large
+        Color3.fromRGB(220, 70, 70),   -- 5. Pro
+        Color3.fromRGB(140, 70, 200),  -- 6. Industrial
+        Color3.fromRGB(255, 180, 20),  -- 7. Mega Tank
+        Color3.fromRGB(40, 230, 230)   -- 8. Ultimate
+    }
+
+    for i = 1, 8 do
+        local m = Instance.new("Model")
+        m.Name = "Backpack" .. tostring(i)
+        
+        local color = bpColors[i] or Color3.fromRGB(120, 120, 120)
+        local main = createPart("Main", Vector3.new(1.5 + (i * 0.1), 1.8 + (i * 0.1), 1.0 + (i * 0.08)), color, i > 4 and Enum.Material.Metal or Enum.Material.Fabric, m)
+        local strapL = createPart("StrapL", Vector3.new(0.2, 1.6, 0.2), Color3.fromRGB(40, 40, 40), Enum.Material.Fabric, m)
+        local strapR = createPart("StrapR", Vector3.new(0.2, 1.6, 0.2), Color3.fromRGB(40, 40, 40), Enum.Material.Fabric, m)
+        
+        weldParts(main, strapL, CFrame.new(-0.6, 0, -0.5))
+        weldParts(main, strapR, CFrame.new(0.6, 0, -0.5))
+        
+        if i >= 5 then
+            -- Add high-tech neon tank canisters
+            local canister = createPart("Canister", Vector3.new(0.8, 1.6, 0.8), Color3.fromRGB(255, 255, 255), Enum.Material.Neon, m)
+            canister.Color = color
+            weldParts(main, canister, CFrame.new(0, 0, 0.6))
+        end
+        
+        m.PrimaryPart = main
+        m.Parent = backpacksFolder
+    end
+end
+
+function AssetBuilderService:BuildPets(petsFolder)
+    -- 1. Rabbit
+    do
+        local m = Instance.new("Model")
+        m.Name = "Rabbit"
+        local body = createPart("Main", Vector3.new(1.4, 1.4, 1.4), Color3.fromRGB(245, 245, 250), Enum.Material.SmoothPlastic, m)
+        local earL = createPart("EarL", Vector3.new(0.3, 1.2, 0.3), Color3.fromRGB(255, 200, 210), Enum.Material.SmoothPlastic, m)
+        local earR = createPart("EarR", Vector3.new(0.3, 1.2, 0.3), Color3.fromRGB(255, 200, 210), Enum.Material.SmoothPlastic, m)
+        local tail = createPart("Tail", Vector3.new(0.5, 0.5, 0.5), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, m)
+        weldParts(body, earL, CFrame.new(-0.4, 1.0, 0))
+        weldParts(body, earR, CFrame.new(0.4, 1.0, 0))
+        weldParts(body, tail, CFrame.new(0, -0.4, -0.7))
+        m.PrimaryPart = body
+        m.Parent = petsFolder
+    end
+
+    -- 2. GardenCat
+    do
+        local m = Instance.new("Model")
+        m.Name = "GardenCat"
+        local body = createPart("Main", Vector3.new(1.4, 1.3, 1.5), Color3.fromRGB(240, 160, 60), Enum.Material.SmoothPlastic, m)
+        local earL = createPart("EarL", Vector3.new(0.4, 0.5, 0.3), Color3.fromRGB(255, 120, 40), Enum.Material.SmoothPlastic, m)
+        local earR = createPart("EarR", Vector3.new(0.4, 0.5, 0.3), Color3.fromRGB(255, 120, 40), Enum.Material.SmoothPlastic, m)
+        local tail = createPart("Tail", Vector3.new(0.3, 1.0, 0.3), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, m)
+        weldParts(body, earL, CFrame.new(-0.4, 0.8, 0.4))
+        weldParts(body, earR, CFrame.new(0.4, 0.8, 0.4))
+        weldParts(body, tail, CFrame.new(0, 0.4, -0.8) * CFrame.Angles(math.rad(45), 0, 0))
+        m.PrimaryPart = body
+        m.Parent = petsFolder
+    end
+
+    -- 3. GoldenBee
+    do
+        local m = Instance.new("Model")
+        m.Name = "GoldenBee"
+        local body = createPart("Main", Vector3.new(1.4, 1.3, 1.8), Color3.fromRGB(255, 215, 30), Enum.Material.Neon, m)
+        local stripe = createPart("Stripe", Vector3.new(1.42, 1.32, 0.5), Color3.fromRGB(20, 20, 20), Enum.Material.SmoothPlastic, m)
+        local wingL = createPart("WingL", Vector3.new(1.2, 0.1, 0.8), Color3.fromRGB(220, 240, 255), Enum.Material.Glass, m)
+        wingL.Transparency = 0.3
+        local wingR = createPart("WingR", Vector3.new(1.2, 0.1, 0.8), Color3.fromRGB(220, 240, 255), Enum.Material.Glass, m)
+        wingR.Transparency = 0.3
+        weldParts(body, stripe, CFrame.new(0, 0, 0))
+        weldParts(body, wingL, CFrame.new(-0.9, 0.6, 0) * CFrame.Angles(0, 0, math.rad(-15)))
+        weldParts(body, wingR, CFrame.new(0.9, 0.6, 0) * CFrame.Angles(0, 0, math.rad(15)))
+        m.PrimaryPart = body
+        m.Parent = petsFolder
+    end
+
+    -- 4. GrassDragon
+    do
+        local m = Instance.new("Model")
+        m.Name = "GrassDragon"
+        local body = createPart("Main", Vector3.new(1.8, 1.6, 2.4), Color3.fromRGB(50, 180, 80), Enum.Material.SmoothPlastic, m)
+        local wingL = createPart("WingL", Vector3.new(2.0, 0.2, 1.4), Color3.fromRGB(80, 220, 110), Enum.Material.Neon, m)
+        local wingR = createPart("WingR", Vector3.new(2.0, 0.2, 1.4), Color3.fromRGB(80, 220, 110), Enum.Material.Neon, m)
+        local hornL = createPart("HornL", Vector3.new(0.3, 0.8, 0.3), Color3.fromRGB(255, 215, 40), Enum.Material.Metal, m)
+        local hornR = createPart("HornR", Vector3.new(0.3, 0.8, 0.3), Color3.fromRGB(255, 215, 40), Enum.Material.Metal, m)
+        weldParts(body, wingL, CFrame.new(-1.4, 0.8, 0) * CFrame.Angles(0, 0, math.rad(-25)))
+        weldParts(body, wingR, CFrame.new(1.4, 0.8, 0) * CFrame.Angles(0, 0, math.rad(25)))
+        weldParts(body, hornL, CFrame.new(-0.5, 1.0, 0.6) * CFrame.Angles(math.rad(-20), 0, 0))
+        weldParts(body, hornR, CFrame.new(0.5, 1.0, 0.6) * CFrame.Angles(math.rad(-20), 0, 0))
+        m.PrimaryPart = body
+        m.Parent = petsFolder
+    end
+
+    -- 5. MagicalDeer
+    do
+        local m = Instance.new("Model")
+        m.Name = "MagicalDeer"
+        local body = createPart("Main", Vector3.new(1.6, 1.8, 2.2), Color3.fromRGB(150, 80, 240), Enum.Material.Neon, m)
+        local antlerL = createPart("AntlerL", Vector3.new(0.3, 1.6, 0.8), Color3.fromRGB(60, 240, 255), Enum.Material.Neon, m)
+        local antlerR = createPart("AntlerR", Vector3.new(0.3, 1.6, 0.8), Color3.fromRGB(60, 240, 255), Enum.Material.Neon, m)
+        local halo = createPart("Halo", Vector3.new(1.8, 0.1, 1.8), Color3.fromRGB(255, 255, 255), Enum.Material.Neon, m)
+        weldParts(body, antlerL, CFrame.new(-0.6, 1.3, 0.6) * CFrame.Angles(0, 0, math.rad(-15)))
+        weldParts(body, antlerR, CFrame.new(0.6, 1.3, 0.6) * CFrame.Angles(0, 0, math.rad(15)))
+        weldParts(body, halo, CFrame.new(0, 1.8, 0.4))
+        m.PrimaryPart = body
+        m.Parent = petsFolder
+    end
+end
+
+function AssetBuilderService:Init()
+    local assets = ReplicatedStorage:FindFirstChild("Assets")
+    if not assets then
+        assets = Instance.new("Folder")
+        assets.Name = "Assets"
+        assets.Parent = ReplicatedStorage
+    end
+
+    local toolsFolder = assets:FindFirstChild("Tools")
+    if not toolsFolder then
+        toolsFolder = Instance.new("Folder")
+        toolsFolder.Name = "Tools"
+        toolsFolder.Parent = assets
+        self:BuildTools(toolsFolder)
+    end
+
+    local backpacksFolder = assets:FindFirstChild("Backpacks")
+    if not backpacksFolder then
+        backpacksFolder = Instance.new("Folder")
+        backpacksFolder.Name = "Backpacks"
+        backpacksFolder.Parent = assets
+        self:BuildBackpacks(backpacksFolder)
+    end
+
+    local petsFolder = assets:FindFirstChild("Pets")
+    if not petsFolder then
+        petsFolder = Instance.new("Folder")
+        petsFolder.Name = "Pets"
+        petsFolder.Parent = assets
+        self:BuildPets(petsFolder)
+    end
+
+    print("[AssetBuilderService] All 10 Tools, 8 Backpacks, and 5 Pets built successfully in ReplicatedStorage.Assets!")
+end
+
+return AssetBuilderService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="10">
+        <Properties>
+          <string name="Name">AtmosphereService</string>
+          <string name="Source"><![CDATA[local Lighting = game:GetService("Lighting")
+
+local AtmosphereService = {}
+
+function AtmosphereService:Init()
+    -- 1. Lighting Configuration
+    Lighting.ClockTime = 14.5
+    Lighting.GeographicLatitude = 23.5
+    Lighting.Brightness = 2.4
+    Lighting.Ambient = Color3.fromRGB(80, 85, 100)
+    Lighting.OutdoorAmbient = Color3.fromRGB(115, 125, 140)
+    Lighting.ColorShift_Top = Color3.fromRGB(255, 248, 235)
+    Lighting.ShadowSoftness = 0.2
+    Lighting.EnvironmentDiffuseScale = 0.8
+    Lighting.EnvironmentSpecularScale = 0.8
+    Lighting.GlobalShadows = true
+
+    -- 2. Atmosphere
+    local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+    if not atmosphere then
+        atmosphere = Instance.new("Atmosphere")
+        atmosphere.Parent = Lighting
+    end
+    atmosphere.Density = 0.32
+    atmosphere.Offset = 0.25
+    atmosphere.Color = Color3.fromRGB(195, 220, 245)
+    atmosphere.Decay = Color3.fromRGB(105, 115, 130)
+    atmosphere.Glare = 0.35
+    atmosphere.Haze = 0.65
+
+    -- 3. Bloom
+    local bloom = Lighting:FindFirstChildOfClass("BloomEffect")
+    if not bloom then
+        bloom = Instance.new("BloomEffect")
+        bloom.Parent = Lighting
+    end
+    bloom.Intensity = 0.45
+    bloom.Size = 24
+    bloom.Threshold = 0.85
+
+    -- 4. SunRays
+    local sunRays = Lighting:FindFirstChildOfClass("SunRaysEffect")
+    if not sunRays then
+        sunRays = Instance.new("SunRaysEffect")
+        sunRays.Parent = Lighting
+    end
+    sunRays.Intensity = 0.15
+    sunRays.Spread = 0.75
+
+    -- 5. ColorCorrection
+    local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect")
+    if not cc then
+        cc = Instance.new("ColorCorrectionEffect")
+        cc.Parent = Lighting
+    end
+    cc.Brightness = 0.04
+    cc.Contrast = 0.12
+    cc.Saturation = 0.22
+    cc.TintColor = Color3.fromRGB(255, 253, 250)
+
+    -- 6. Skybox
+    local sky = Lighting:FindFirstChildOfClass("Sky")
+    if not sky then
+        sky = Instance.new("Sky")
+        sky.SkyboxBk = "rbxassetid://6444884314"
+        sky.SkyboxDn = "rbxassetid://6444884785"
+        sky.SkyboxFt = "rbxassetid://6444884964"
+        sky.SkyboxLf = "rbxassetid://6444884638"
+        sky.SkyboxRt = "rbxassetid://6444884462"
+        sky.SkyboxUp = "rbxassetid://6444884144"
+        sky.SunAngularSize = 15
+        sky.Parent = Lighting
+    end
+
+    print("[AtmosphereService] Atmospheric lighting, skybox, bloom, and color grading configured successfully!")
+end
+
+return AtmosphereService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="11">
+        <Properties>
+          <string name="Name">DailyRewardService</string>
+          <string name="Source"><![CDATA[local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+
+local DailyRewardService = {}
+
+function DailyRewardService:Init()
+    remotes.ClaimDailyRewardRequest.OnServerEvent:Connect(function(player)
+        self:ClaimReward(player)
+    end)
+end
+
+function DailyRewardService:IsClaimable(data)
+    if not data or not data.DailyRewards then return false, 0 end
+    local lastClaim = data.DailyRewards.LastClaimTimestamp or 0
+    local now = os.time()
+    
+    if lastClaim == 0 then
+        return true, 1
+    end
+    
+    local diff = now - lastClaim
+    local cooldown = 20 * 3600
+    
+    if diff >= cooldown then
+        local nextDay = ((data.DailyRewards.Streak or 0) % 7) + 1
+        return true, nextDay
+    else
+        return false, (data.DailyRewards.Streak or 1)
+    end
+end
+
+function DailyRewardService:ClaimReward(player)
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local claimable, targetDay = self:IsClaimable(data)
+    if not claimable then
+        local remaining = 20 * 3600 - (os.time() - (data.DailyRewards.LastClaimTimestamp or 0))
+        local hours = math.floor(remaining / 3600)
+        local mins = math.floor((remaining % 3600) / 60)
+        remotes.ShowNotification:FireClient(player, "Next daily reward in " .. tostring(hours) .. "h " .. tostring(mins) .. "m!", Color3.fromRGB(255, 180, 50))
+        return
+    end
+    
+    local rewardCfg = GameConfig.DailyRewards[targetDay]
+    if not rewardCfg then return end
+    
+    data.DailyRewards.Streak = targetDay
+    data.DailyRewards.LastClaimTimestamp = os.time()
+    data.Coins = data.Coins + rewardCfg.Coins
+    
+    if rewardCfg.Pet then
+        table.insert(data.Pets, {
+            UniqueId = HttpService:GenerateGUID(false),
+            Id = rewardCfg.Pet,
+            Level = 1
+        })
+    end
+    
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "🎁 CLAIMED DAY " .. tostring(targetDay) .. ": +" .. tostring(rewardCfg.Coins) .. " Coins!", Color3.fromRGB(255, 215, 0))
+    remotes.PlayWorldSound:FireClient(player, "DailyReward")
+end
+
+return DailyRewardService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="12">
+        <Properties>
+          <string name="Name">DataService</string>
+          <string name="Source"><![CDATA[local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = {}
+local playerData = {}
+_G.LawnLegendsPlayerData = playerData
+
+local dataStore = nil
+
+-- Attempt to connect to DataStore safely
+local success, err = pcall(function()
+    dataStore = DataStoreService:GetDataStore("LawnLegends_V1.0")
+end)
+if not success then
+    warn("[DataService] DataStore disabled or in Studio mock mode:", err)
+end
+
+local function getDefaultData()
+    local defaultQuests = {}
+    for id, q in pairs(GameConfig.Quests) do
+        defaultQuests[tostring(id)] = {
+            Progress = 0,
+            Completed = false,
+            Claimed = false
+        }
+    end
+
+    return {
+        Coins = 0,
+        Grass = 0,
+        Rebirths = 0,
+        RebirthPoints = 0,
+        EquippedTool = 1,
+        OwnedTools = { ["1"] = true },
+        EquippedBackpack = 1,
+        OwnedBackpacks = { ["1"] = true },
+        Upgrades = {
+            MovementSpeed = 0,
+            BackpackCapacity = 0,
+            CuttingSpeed = 0,
+            CuttingPower = 0,
+            CuttingRange = 0
+        },
+        UnlockedZones = { ["1"] = true },
+        Pets = {},
+        EquippedPets = {},
+        DailyRewards = {
+            Streak = 0,
+            LastClaimTimestamp = 0
+        },
+        Quests = defaultQuests,
+        Stats = {
+            TotalGrassCut = 0,
+            TotalCoinsEarned = 0,
+            TotalSales = 0
+        }
+    }
+end
+
+local function reconcileData(saved)
+    local default = getDefaultData()
+    if type(saved) ~= "table" then return default end
+    
+    for k, v in pairs(default) do
+        if saved[k] == nil then
+            saved[k] = v
+        elseif type(v) == "table" and type(saved[k]) == "table" then
+            for subK, subV in pairs(v) do
+                if saved[k][subK] == nil then
+                    saved[k][subK] = subV
+                end
+            end
+        end
+    end
+    return saved
+end
+
+-- Allow client to request initial data sync
+local getRemote = remotes:FindFirstChild("GetServerData")
+if getRemote and getRemote:IsA("RemoteFunction") then
+    getRemote.OnServerInvoke = function(player)
+        return DataService:Get(player)
+    end
+end
+
+function DataService:Load(player)
+    local uid = player.UserId
+    local key = "Player_" .. tostring(uid)
+    local loaded = nil
+    
+    if dataStore then
+        local s, res = pcall(function()
+            return dataStore:GetAsync(key)
+        end)
+        if s and res then
+            loaded = res
+        end
+    end
+    
+    local data = reconcileData(loaded)
+    playerData[uid] = data
+    
+    -- Setup leaderstats for standard leaderboard display
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if not leaderstats then
+        leaderstats = Instance.new("Folder")
+        leaderstats.Name = "leaderstats"
+        leaderstats.Parent = player
+    end
+    
+    local coinsVal = leaderstats:FindFirstChild("Coins")
+    if not coinsVal then
+        coinsVal = Instance.new("NumberValue")
+        coinsVal.Name = "Coins"
+        coinsVal.Parent = leaderstats
+    end
+    coinsVal.Value = data.Coins
+    
+    local grassVal = leaderstats:FindFirstChild("Grass")
+    if not grassVal then
+        grassVal = Instance.new("NumberValue")
+        grassVal.Name = "Grass"
+        grassVal.Parent = leaderstats
+    end
+    grassVal.Value = data.Grass
+    
+    local rebirthsVal = leaderstats:FindFirstChild("Rebirths")
+    if not rebirthsVal then
+        rebirthsVal = Instance.new("IntValue")
+        rebirthsVal.Name = "Rebirths"
+        rebirthsVal.Parent = leaderstats
+    end
+    rebirthsVal.Value = data.Rebirths
+
+    self:Sync(player)
+    return data
+end
+
+function DataService:Save(player)
+    local uid = (typeof(player) == "Instance" and player:IsA("Player")) and player.UserId or tonumber(player)
+    local data = uid and playerData[uid]
+    if not data then return end
+    
+    if dataStore then
+        local key = "Player_" .. tostring(uid)
+        pcall(function()
+            dataStore:SetAsync(key, data)
+        end)
+    end
+end
+
+function DataService:Get(player)
+    local uid = (typeof(player) == "Instance" and player:IsA("Player")) and player.UserId or tonumber(player)
+    if not uid then return nil end
+    
+    if not playerData[uid] and typeof(player) == "Instance" and player:IsA("Player") then
+        return self:Load(player)
+    end
+    
+    return playerData[uid]
+end
+
+function DataService:Sync(player)
+    local data = self:Get(player)
+    if not data then return end
+    
+    -- Update leaderstats
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local c = leaderstats:FindFirstChild("Coins")
+        if c then c.Value = data.Coins end
+        local g = leaderstats:FindFirstChild("Grass")
+        if g then g.Value = data.Grass end
+        local r = leaderstats:FindFirstChild("Rebirths")
+        if r then r.Value = data.Rebirths end
+    end
+    
+    remotes.DataSync:FireClient(player, data)
+end
+
+function DataService:Remove(player)
+    self:Save(player)
+    local uid = (typeof(player) == "Instance" and player:IsA("Player")) and player.UserId or tonumber(player)
+    if uid then
+        playerData[uid] = nil
+    end
+end
+
+return DataService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="13">
+        <Properties>
+          <string name="Name">EquipmentService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local assets = ReplicatedStorage:WaitForChild("Assets")
+local toolsFolder = assets:WaitForChild("Tools")
+local backpacksFolder = assets:WaitForChild("Backpacks")
+
+local EquipmentService = {}
+
+function EquipmentService:ApplyEquipment(player, data)
+    local char = player.Character
+    if not char then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+    
+    local torso = char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso")
+    local rightHand = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm")
+    if not torso or not rightHand then return end
+    
+    -- 1. Equip Backpack
+    local existingBag = char:FindFirstChild("EquippedBackpack")
+    if existingBag then existingBag:Destroy() end
+    
+    local bpId = data.EquippedBackpack or 1
+    local bpTemplate = backpacksFolder:FindFirstChild("Backpack" .. tostring(bpId))
+    if bpTemplate then
+        local bpClone = bpTemplate:Clone()
+        bpClone.Name = "EquippedBackpack"
+        
+        for _, part in ipairs(bpClone:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+                part.Massless = true
+            end
+        end
+        
+        local rootPart = bpClone.PrimaryPart or bpClone:FindFirstChild("Main")
+        if rootPart then
+            rootPart.CFrame = torso.CFrame * CFrame.new(0, 0.2, 0.9)
+            local weld = Instance.new("WeldConstraint")
+            weld.Part0 = torso
+            weld.Part1 = rootPart
+            weld.Parent = rootPart
+        end
+        bpClone.Parent = char
+    end
+    
+    -- 2. Equip Tool Model
+    local existingTool = char:FindFirstChild("EquippedToolModel")
+    if existingTool then existingTool:Destroy() end
+    
+    local toolId = data.EquippedTool or 1
+    local toolCfg = GameConfig.Tools[toolId]
+    if toolCfg then
+        local toolTemplate = toolsFolder:FindFirstChild(toolCfg.ModelName)
+        if toolTemplate then
+            local toolClone = toolTemplate:Clone()
+            toolClone.Name = "EquippedToolModel"
+            
+            for _, part in ipairs(toolClone:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.CanCollide = false
+                    part.Massless = true
+                end
+            end
+            
+            local handle = toolClone.PrimaryPart or toolClone:FindFirstChild("Handle")
+            if handle then
+                if toolId <= 3 then
+                    -- Handheld cutters
+                    handle.CFrame = rightHand.CFrame * CFrame.new(0, -0.6, -0.2) * CFrame.Angles(math.rad(-90), 0, 0)
+                    local weld = Instance.new("WeldConstraint")
+                    weld.Part0 = rightHand
+                    weld.Part1 = handle
+                    weld.Parent = handle
+                else
+                    -- Push / Heavy mowers
+                    handle.CFrame = torso.CFrame * CFrame.new(0, -0.5, -2.5)
+                    local weld = Instance.new("WeldConstraint")
+                    weld.Part0 = torso
+                    weld.Part1 = handle
+                    weld.Parent = handle
+                end
+            end
+            toolClone.Parent = char
+        end
+    end
+    
+    -- 3. Update Walkspeed
+    self:UpdateSpeed(player, data)
+end
+
+function EquipmentService:UpdateSpeed(player, data)
+    local char = player.Character
+    if not char then return end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+    
+    local speedLvl = data.Upgrades and data.Upgrades.MovementSpeed or 0
+    local baseSpeed = 16
+    local bonusSpeed = speedLvl * 2
+    
+    -- Pet speed bonuses
+    local petBonus = 0
+    if data.EquippedPets and data.Pets then
+        for _, uId in ipairs(data.EquippedPets) do
+            for _, p in ipairs(data.Pets) do
+                if p.UniqueId == uId then
+                    local pCfg = GameConfig.Pets[p.Id]
+                    if pCfg and pCfg.SpeedBonus then
+                        petBonus = petBonus + pCfg.SpeedBonus
+                    end
+                end
+            end
+        end
+    end
+    
+    hum.WalkSpeed = math.floor((baseSpeed + bonusSpeed) * (1 + petBonus))
+end
+
+return EquipmentService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="14">
+        <Properties>
+          <string name="Name">GrassService</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
+
+local GrassService = {}
+local clumps = {}
+local lastCutTime = {}
+
+function GrassService:Init()
+    local grassFolder = Workspace:WaitForChild("Map"):WaitForChild("GrassFields")
+    for _, zFolder in ipairs(grassFolder:GetChildren()) do
+        for _, clump in ipairs(zFolder:GetChildren()) do
+            local cid = clump:GetAttribute("ClumpId")
+            if cid then
+                clumps[cid] = clump
+            end
+        end
+    end
+    
+    remotes.CutGrassRequest.OnServerEvent:Connect(function(player, targetClumpId)
+        self:HandleCut(player, targetClumpId)
+    end)
+    
+    task.spawn(function()
+        while true do
+            task.wait(90)
+            self:SpawnRareGrassEvent()
+        end
+    end)
+end
+
+function GrassService:GetMaxCapacity(player, data)
+    local bpCfg = GameConfig.Backpacks[data.EquippedBackpack or 1]
+    local baseCap = bpCfg and bpCfg.Capacity or 25
+    local capLvl = (data.Upgrades and data.Upgrades.BackpackCapacity) or 0
+    local capMult = 1 + (capLvl * 0.20)
+    
+    local petBonus = 0
+    if data.EquippedPets and data.Pets then
+        for _, uId in ipairs(data.EquippedPets) do
+            for _, p in ipairs(data.Pets) do
+                if p.UniqueId == uId then
+                    local pCfg = GameConfig.Pets[p.Id]
+                    if pCfg and pCfg.CapacityBonus then
+                        petBonus = petBonus + pCfg.CapacityBonus
+                    end
+                end
+            end
+        end
+    end
+    
+    return math.floor(baseCap * capMult * (1 + petBonus))
+end
+
+function GrassService:HandleCut(player, clumpId)
+    local char = player.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local toolCfg = GameConfig.Tools[data.EquippedTool or 1]
+    if not toolCfg then return end
+    
+    local speedLvl = (data.Upgrades and data.Upgrades.CuttingSpeed) or 0
+    local speedReduction = math.clamp(speedLvl * 0.05, 0, 0.5)
+    local cooldown = toolCfg.Cooldown * (1 - speedReduction)
+    
+    local now = os.clock()
+    if lastCutTime[player] and (now - lastCutTime[player]) < (cooldown - 0.05) then
+        return
+    end
+    lastCutTime[player] = now
+    
+    local maxCap = self:GetMaxCapacity(player, data)
+    if data.Grass >= maxCap then
+        remotes.ShowNotification:FireClient(player, "Backpack Full! Visit the Selling Station!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    local cid = tonumber(clumpId) or clumpId
+    local clump = clumps[cid]
+    if not clump or not clump.PrimaryPart then
+        local grassFolder = Workspace:FindFirstChild("Map") and Workspace.Map:FindFirstChild("GrassFields")
+        if grassFolder then
+            for _, zFolder in ipairs(grassFolder:GetChildren()) do
+                for _, c in ipairs(zFolder:GetChildren()) do
+                    if c:GetAttribute("ClumpId") == cid or c.Name == "Clump_" .. tostring(cid) then
+                        clump = c
+                        clumps[cid] = c
+                        break
+                    end
+                end
+                if clump then break end
+            end
+        end
+    end
+    
+    if not clump or not clump.PrimaryPart then return end
+    
+    local isAvail = clump:GetAttribute("IsAvailable")
+    if isAvail == false then return end
+    
+    local rangeLvl = (data.Upgrades and data.Upgrades.CuttingRange) or 0
+    local maxRange = toolCfg.Range * (1 + rangeLvl * 0.15) + 6
+    local dist = (hrp.Position - clump.PrimaryPart.Position).Magnitude
+    if dist > maxRange then return end
+    
+    local zId = clump:GetAttribute("ZoneId") or 1
+    if not data.UnlockedZones[tostring(zId)] and not data.UnlockedZones[zId] then
+        remotes.ShowNotification:FireClient(player, "Unlock this zone first!", Color3.fromRGB(255, 100, 100))
+        return
+    end
+    
+    clump:SetAttribute("IsAvailable", false)
+    
+    local variety = clump:GetAttribute("Variety") or "Normal"
+    local varietyCfg = GameConfig.GrassVarieties[variety] or GameConfig.GrassVarieties.Normal
+    local zoneCfg = GameConfig.Zones[zId] or GameConfig.Zones[1]
+    
+    local powerLvl = (data.Upgrades and data.Upgrades.CuttingPower) or 0
+    local harvestAmount = math.floor(toolCfg.Power * (1 + powerLvl * 0.25) * varietyCfg.Multiplier)
+    harvestAmount = math.clamp(harvestAmount, 1, maxCap - data.Grass)
+    
+    data.Grass = data.Grass + harvestAmount
+    data.Stats.TotalGrassCut = data.Stats.TotalGrassCut + harvestAmount
+    
+    QuestService:OnGrassCut(player, harvestAmount, variety)
+    DataService:Sync(player)
+    
+    remotes.GrassCutEffect:FireAllClients(cid, harvestAmount, variety, player)
+    
+    local respawnTime = zoneCfg.RespawnTime or 4
+    task.delay(respawnTime, function()
+        if clump and clump.Parent then
+            clump:SetAttribute("IsAvailable", true)
+            remotes.GrassCutEffect:FireAllClients(cid, 0, "Regrow", nil)
+        end
+    end)
+end
+
+function GrassService:SpawnRareGrassEvent()
+    local allClumpList = {}
+    for _, c in pairs(clumps) do
+        table.insert(allClumpList, c)
+    end
+    if #allClumpList == 0 then return end
+    
+    local chosen = allClumpList[math.random(1, #allClumpList)]
+    if chosen then
+        chosen:SetAttribute("Variety", "Magical")
+        chosen:SetAttribute("IsAvailable", true)
+        
+        for _, p in ipairs(chosen:GetChildren()) do
+            if p.Name:find("Blade") and p:IsA("BasePart") then
+                p.Color = Color3.fromRGB(255, 80, 240)
+                p.Material = Enum.Material.Neon
+            end
+        end
+        
+        remotes.ShowNotification:FireAllClients("✨ A RAINBOW GRASS PATCH HAS SPAWNED! ✨", Color3.fromRGB(255, 215, 0))
+    end
+end
+
+return GrassService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="15">
+        <Properties>
+          <string name="Name">LeaderboardService</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local FormatNumber = require(ReplicatedStorage.Modules.FormatNumber)
+local DataService = require(script.Parent:WaitForChild("DataService"))
+
+local LeaderboardService = {}
+
+function LeaderboardService:Init()
+    local hub = Workspace:WaitForChild("Map"):WaitForChild("Hub")
+    local grassBoard = hub:WaitForChild("Leaderboard_Grass")
+    local coinsBoard = hub:WaitForChild("Leaderboard_Coins")
+    
+    task.spawn(function()
+        while true do
+            self:UpdateBoards(grassBoard, coinsBoard)
+            task.wait(10)
+        end
+    end)
+end
+
+function LeaderboardService:UpdateBoards(grassBoard, coinsBoard)
+    local players = Players:GetPlayers()
+    local grassList = {}
+    local coinList = {}
+    
+    for _, p in ipairs(players) do
+        local data = DataService:Get(p)
+        if data then
+            table.insert(grassList, { Name = p.DisplayName, Value = (data.Stats and data.Stats.TotalGrassCut) or data.Grass or 0 })
+            table.insert(coinList, { Name = p.DisplayName, Value = (data.Stats and data.Stats.TotalCoinsEarned) or data.Coins or 0 })
+        end
+    end
+    
+    table.sort(grassList, function(a, b) return a.Value > b.Value end)
+    table.sort(coinList, function(a, b) return a.Value > b.Value end)
+    
+    self:PopulateBoard(grassBoard, grassList, "🌱")
+    self:PopulateBoard(coinsBoard, coinList, "💰")
+end
+
+function LeaderboardService:PopulateBoard(boardModel, sortedList, icon)
+    local sGui = boardModel:FindFirstChildOfClass("SurfaceGui", true)
+    if not sGui then return end
+    local listFrame = sGui:FindFirstChild("LeaderList", true)
+    if not listFrame then return end
+    
+    for _, c in ipairs(listFrame:GetChildren()) do
+        if c:IsA("GuiObject") then
+            c:Destroy()
+        end
+    end
+    
+    for rank = 1, 5 do
+        local entry = sortedList[rank]
+        local nameText = entry and entry.Name or "---"
+        local valText = entry and (icon .. " " .. FormatNumber.Format(entry.Value)) or "---"
+        
+        local row = Instance.new("Frame")
+        row.Name = "Rank_" .. rank
+        row.Size = UDim2.new(1, 0, 0, 48)
+        row.BackgroundColor3 = (rank == 1) and Color3.fromRGB(80, 70, 30) or ((rank % 2 == 0) and Color3.fromRGB(35, 35, 45) or Color3.fromRGB(28, 28, 35))
+        row.BorderSizePixel = 0
+        
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 6)
+        corner.Parent = row
+        
+        local rankLbl = Instance.new("TextLabel")
+        rankLbl.Size = UDim2.new(0.18, 0, 1, 0)
+        rankLbl.BackgroundTransparency = 1
+        rankLbl.Text = "#" .. tostring(rank)
+        rankLbl.TextColor3 = (rank == 1) and Color3.fromRGB(255, 215, 0) or ((rank == 2) and Color3.fromRGB(210, 210, 220) or ((rank == 3) and Color3.fromRGB(205, 127, 50) or Color3.fromRGB(255, 255, 255)))
+        rankLbl.Font = Enum.Font.FredokaOne
+        rankLbl.TextScaled = true
+        rankLbl.Parent = row
+        
+        local nameLbl = Instance.new("TextLabel")
+        nameLbl.Size = UDim2.new(0.5, 0, 1, 0)
+        nameLbl.Position = UDim2.new(0.2, 0, 0, 0)
+        nameLbl.BackgroundTransparency = 1
+        nameLbl.Text = nameText
+        nameLbl.TextColor3 = Color3.fromRGB(240, 240, 240)
+        nameLbl.Font = Enum.Font.GothamBold
+        nameLbl.TextScaled = true
+        nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+        nameLbl.Parent = row
+        
+        local valLbl = Instance.new("TextLabel")
+        valLbl.Size = UDim2.new(0.28, 0, 1, 0)
+        valLbl.Position = UDim2.new(0.7, 0, 0, 0)
+        valLbl.BackgroundTransparency = 1
+        valLbl.Text = valText
+        valLbl.TextColor3 = Color3.fromRGB(255, 220, 50)
+        valLbl.Font = Enum.Font.FredokaOne
+        valLbl.TextScaled = true
+        valLbl.TextXAlignment = Enum.TextXAlignment.Right
+        valLbl.Parent = row
+        
+        row.Parent = listFrame
+    end
+end
+
+return LeaderboardService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="16">
+        <Properties>
+          <string name="Name">MapService</string>
+          <string name="Source"><![CDATA[local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+
+local MapService = {}
+
+local function createAnchoredPart(name, size, cframe, color, material, parent, canCollide)
+    local p = Instance.new("Part")
+    p.Name = name
+    p.Size = size
+    p.CFrame = cframe
+    p.Color = color
+    p.Material = material or Enum.Material.SmoothPlastic
+    p.Anchored = true
+    p.CanCollide = (canCollide ~= false)
+    p.TopSurface = Enum.SurfaceType.Smooth
+    p.BottomSurface = Enum.SurfaceType.Smooth
+    p.Parent = parent
+    return p
+end
+
+function MapService:BuildHub(hubModel)
+    -- 1. Main Plaza Baseplate
+    local plaza = createAnchoredPart("PlazaBase", Vector3.new(160, 3, 160), CFrame.new(0, 0, 0), Color3.fromRGB(175, 180, 185), Enum.Material.Cobblestone, hubModel, true)
+    
+    -- Curbs / Borders
+    createAnchoredPart("CurbN", Vector3.new(164, 4, 4), CFrame.new(0, 1, -80), Color3.fromRGB(110, 115, 120), Enum.Material.Slate, hubModel, true)
+    createAnchoredPart("CurbS", Vector3.new(164, 4, 4), CFrame.new(0, 1, 80), Color3.fromRGB(110, 115, 120), Enum.Material.Slate, hubModel, true)
+    createAnchoredPart("CurbW", Vector3.new(4, 4, 160), CFrame.new(-80, 1, 0), Color3.fromRGB(110, 115, 120), Enum.Material.Slate, hubModel, true)
+    createAnchoredPart("CurbE", Vector3.new(4, 4, 160), CFrame.new(80, 1, 0), Color3.fromRGB(110, 115, 120), Enum.Material.Slate, hubModel, true)
+
+    -- 2. SpawnLocation
+    local spawn = Instance.new("SpawnLocation")
+    spawn.Name = "SpawnLocation"
+    spawn.Size = Vector3.new(12, 1, 12)
+    spawn.CFrame = CFrame.new(0, 1.6, -35)
+    spawn.Color = Color3.fromRGB(240, 240, 245)
+    spawn.Material = Enum.Material.Marble
+    spawn.Anchored = true
+    spawn.Neutral = true
+    spawn.Duration = 0
+    spawn.Parent = hubModel
+
+    local spawnBb = Instance.new("BillboardGui")
+    spawnBb.Size = UDim2.new(0, 260, 0, 60)
+    spawnBb.StudsOffset = Vector3.new(0, 4, 0)
+    spawnBb.AlwaysOnTop = true
+    local spawnLbl = Instance.new("TextLabel")
+    spawnLbl.Size = UDim2.new(1, 0, 1, 0)
+    spawnLbl.BackgroundTransparency = 1
+    spawnLbl.Text = "🌱 LAWN LEGENDS HUB 🌱\nEquip shears, cut grass & sell!"
+    spawnLbl.TextColor3 = Color3.fromRGB(80, 255, 120)
+    spawnLbl.TextStrokeTransparency = 0.2
+    spawnLbl.Font = Enum.Font.FredokaOne
+    spawnLbl.TextSize = 18
+    spawnLbl.Parent = spawnBb
+    spawnBb.Parent = spawn
+
+    -- 3. SellStationPad
+    local sellPad = createAnchoredPart("SellStationPad", Vector3.new(18, 1.2, 18), CFrame.new(0, 1.6, 0), Color3.fromRGB(40, 240, 130), Enum.Material.Neon, hubModel, true)
+    local ring = createAnchoredPart("SellRing", Vector3.new(20, 0.4, 20), CFrame.new(0, 1.8, 0), Color3.fromRGB(255, 230, 80), Enum.Material.Neon, hubModel, false)
+    
+    local sellLight = Instance.new("PointLight")
+    sellLight.Color = Color3.fromRGB(80, 255, 140)
+    sellLight.Range = 25
+    sellLight.Brightness = 3
+    sellLight.Parent = sellPad
+
+    local sellAtt = Instance.new("Attachment")
+    sellAtt.Parent = sellPad
+    local sellEmitter = Instance.new("ParticleEmitter")
+    sellEmitter.Rate = 20
+    sellEmitter.Speed = NumberRange.new(6, 12)
+    sellEmitter.Lifetime = NumberRange.new(1, 2)
+    sellEmitter.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(1, 0)})
+    sellEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 220, 50), Color3.fromRGB(50, 255, 120))
+    sellEmitter.Parent = sellAtt
+
+    local sellBb = Instance.new("BillboardGui")
+    sellBb.Size = UDim2.new(0, 240, 0, 60)
+    sellBb.StudsOffset = Vector3.new(0, 5, 0)
+    sellBb.AlwaysOnTop = true
+    local sellTxt = Instance.new("TextLabel")
+    sellTxt.Size = UDim2.new(1, 0, 1, 0)
+    sellTxt.BackgroundTransparency = 1
+    sellTxt.Text = "💰 SELL STATION 💰\nStep Here to Convert Grass to Coins!"
+    sellTxt.TextColor3 = Color3.fromRGB(255, 235, 60)
+    sellTxt.TextStrokeTransparency = 0.2
+    sellTxt.Font = Enum.Font.FredokaOne
+    sellTxt.TextSize = 18
+    sellTxt.Parent = sellBb
+    sellBb.Parent = sellPad
+
+    -- 4. Centerpiece Fountain
+    local fBase = createAnchoredPart("FountainBase", Vector3.new(24, 2, 24), CFrame.new(0, 1.6, -75), Color3.fromRGB(230, 230, 235), Enum.Material.Marble, hubModel, true)
+    local fTier = createAnchoredPart("FountainTier2", Vector3.new(14, 4, 14), CFrame.new(0, 3.6, -75), Color3.fromRGB(210, 210, 220), Enum.Material.Marble, hubModel, true)
+    local water = createAnchoredPart("FountainWater", Vector3.new(22, 1, 22), CFrame.new(0, 2.2, -75), Color3.fromRGB(60, 180, 245), Enum.Material.Glass, hubModel, false)
+    water.Transparency = 0.3
+    
+    local trophy = createAnchoredPart("GrassTrophy", Vector3.new(4, 6, 4), CFrame.new(0, 8.5, -75), Color3.fromRGB(255, 215, 30), Enum.Material.Neon, hubModel, false)
+    local trophyLight = Instance.new("PointLight")
+    trophyLight.Color = Color3.fromRGB(255, 220, 80)
+    trophyLight.Range = 22
+    trophyLight.Brightness = 2.5
+    trophyLight.Parent = trophy
+
+    -- 5. Kiosks Setup
+    local kiosksData = {
+        {
+            Name = "ToolShopKiosk",
+            Tag = "Shop",
+            Pos = Vector3.new(-45, 1.6, -15),
+            Color = Color3.fromRGB(220, 60, 60),
+            Title = "✂️ TOOL SHOP",
+            Subtitle = "Buy faster shears & industrial mowers!"
+        },
+        {
+            Name = "BackpackShopKiosk",
+            Tag = "Shop",
+            Pos = Vector3.new(-45, 1.6, 20),
+            Color = Color3.fromRGB(60, 140, 230),
+            Title = "🎒 BACKPACK SHOP",
+            Subtitle = "Expand your grass carrying capacity!"
+        },
+        {
+            Name = "UpgradeKiosk",
+            Tag = "Upgrades",
+            Pos = Vector3.new(45, 1.6, -15),
+            Color = Color3.fromRGB(50, 210, 120),
+            Title = "⚡ STAT UPGRADES",
+            Subtitle = "Speed, Power, and Range boosts!"
+        },
+        {
+            Name = "PetEggKiosk",
+            Tag = "Pets",
+            Pos = Vector3.new(45, 1.6, 20),
+            Color = Color3.fromRGB(180, 80, 230),
+            Title = "🥚 PET EGGS",
+            Subtitle = "Hatch rare pets for multipliers!"
+        },
+        {
+            Name = "QuestBoard",
+            Tag = "Quests",
+            Pos = Vector3.new(-25, 1.6, -55),
+            Color = Color3.fromRGB(150, 100, 60),
+            Title = "📜 QUEST BOARD",
+            Subtitle = "Complete jobs for bonus rewards!"
+        },
+        {
+            Name = "DailyRewardPedestal",
+            Tag = "Daily",
+            Pos = Vector3.new(25, 1.6, -55),
+            Color = Color3.fromRGB(255, 195, 40),
+            Title = "🎁 DAILY REWARDS",
+            Subtitle = "Claim daily login bonus streak!"
+        },
+        {
+            Name = "RebirthShrine",
+            Tag = "Rebirth",
+            Pos = Vector3.new(0, 1.6, 60),
+            Color = Color3.fromRGB(40, 230, 240),
+            Title = "🌌 REBIRTH SHRINE",
+            Subtitle = "Prestige for permanent global boosts!"
+        }
+    }
+
+    for _, kd in ipairs(kiosksData) do
+        local km = Instance.new("Model")
+        km.Name = kd.Name
+        km.Parent = hubModel
+
+        -- Building structure
+        local counter = createAnchoredPart("Counter", Vector3.new(10, 4, 6), CFrame.new(kd.Pos + Vector3.new(0, 2, 0)), kd.Color, Enum.Material.SmoothPlastic, km, true)
+        local roof = createAnchoredPart("Roof", Vector3.new(12, 1.5, 8), CFrame.new(kd.Pos + Vector3.new(0, 6, 0)), Color3.fromRGB(245, 245, 245), Enum.Material.Fabric, km, true)
+        
+        -- Trigger part (UIController detects this!)
+        local trig = createAnchoredPart("Trigger", Vector3.new(10, 4, 8), CFrame.new(kd.Pos + Vector3.new(0, 2, 0)), kd.Color, Enum.Material.SmoothPlastic, km, false)
+        trig.Transparency = 1
+        trig:SetAttribute("KioskTag", kd.Tag)
+
+        -- ProximityPrompt for immediate E-key interact
+        local prompt = Instance.new("ProximityPrompt")
+        prompt.ActionText = "Open " .. kd.Tag
+        prompt.ObjectText = kd.Title
+        prompt.KeyboardKeyCode = Enum.KeyCode.E
+        prompt.HoldDuration = 0
+        prompt.MaxActivationDistance = 12
+        prompt.RequiresLineOfSight = false
+        prompt.Parent = trig
+
+        -- Floating Sign
+        local sign = createAnchoredPart("Sign", Vector3.new(8, 2, 0.4), CFrame.new(kd.Pos + Vector3.new(0, 7.5, 0)), Color3.fromRGB(30, 35, 40), Enum.Material.Metal, km, false)
+        local signBb = Instance.new("BillboardGui")
+        signBb.Size = UDim2.new(0, 200, 0, 50)
+        signBb.StudsOffset = Vector3.new(0, 1.5, 0)
+        signBb.AlwaysOnTop = true
+        local signLbl = Instance.new("TextLabel")
+        signLbl.Size = UDim2.new(1, 0, 1, 0)
+        signLbl.BackgroundTransparency = 1
+        signLbl.Text = kd.Title .. "\n" .. kd.Subtitle
+        signLbl.TextColor3 = kd.Color
+        signLbl.TextStrokeTransparency = 0.2
+        signLbl.Font = Enum.Font.FredokaOne
+        signLbl.TextSize = 14
+        signLbl.Parent = signBb
+        signBb.Parent = sign
+    end
+
+    -- 6. Leaderboard Stands
+    local function buildLeaderboard(boardName, titleText, pos, icon)
+        local bm = Instance.new("Model")
+        bm.Name = boardName
+        bm.Parent = hubModel
+
+        local frame = createAnchoredPart("Frame", Vector3.new(14, 18, 2), CFrame.new(pos + Vector3.new(0, 9, 0)), Color3.fromRGB(40, 45, 55), Enum.Material.Metal, bm, true)
+        local screen = createAnchoredPart("Screen", Vector3.new(12.5, 16.5, 0.2), CFrame.new(pos + Vector3.new(0, 9, -1.0)), Color3.fromRGB(20, 24, 32), Enum.Material.SmoothPlastic, bm, false)
+
+        local sg = Instance.new("SurfaceGui")
+        sg.Name = "LeaderboardGui"
+        sg.Face = Enum.NormalId.Front
+        sg.CanvasSize = Vector2.new(600, 800)
+        sg.AlwaysOnTop = false
+        sg.Parent = screen
+
+        local header = Instance.new("TextLabel")
+        header.Size = UDim2.new(1, 0, 0, 90)
+        header.BackgroundColor3 = Color3.fromRGB(30, 38, 50)
+        header.Text = icon .. " " .. titleText
+        header.TextColor3 = Color3.fromRGB(255, 215, 40)
+        header.Font = Enum.Font.FredokaOne
+        header.TextSize = 34
+        header.Parent = sg
+
+        local listFrame = Instance.new("Frame")
+        listFrame.Name = "LeaderList"
+        listFrame.Size = UDim2.new(1, -20, 1, -110)
+        listFrame.Position = UDim2.new(0, 10, 0, 100)
+        listFrame.BackgroundTransparency = 1
+        listFrame.Parent = sg
+
+        local layout = Instance.new("UIListLayout")
+        layout.SortOrder = Enum.SortOrder.LayoutOrder
+        layout.Padding = UDim.new(0, 10)
+        layout.Parent = listFrame
+
+        return bm
+    end
+
+    buildLeaderboard("Leaderboard_Grass", "TOP LAWN CUTTERS", Vector3.new(-20, 1.6, 38), "🌱")
+    buildLeaderboard("Leaderboard_Coins", "RICHEST LAWN LEGENDS", Vector3.new(20, 1.6, 38), "💰")
+
+    -- 7. NPCs with Stylized Rigs
+    local function buildNPC(npcName, pos, questId, titleText)
+        local npc = Instance.new("Model")
+        npc.Name = npcName
+        npc.Parent = hubModel
+
+        local torso = createAnchoredPart("Torso", Vector3.new(2, 2, 1), CFrame.new(pos + Vector3.new(0, 3, 0)), Color3.fromRGB(70, 120, 180), Enum.Material.Fabric, npc, true)
+        local head = createAnchoredPart("Head", Vector3.new(1.2, 1.2, 1.2), CFrame.new(pos + Vector3.new(0, 4.6, 0)), Color3.fromRGB(255, 215, 175), Enum.Material.SmoothPlastic, npc, true)
+        local hat = createAnchoredPart("Hat", Vector3.new(2.2, 0.4, 2.2), CFrame.new(pos + Vector3.new(0, 5.4, 0)), Color3.fromRGB(180, 140, 70), Enum.Material.Wood, npc, false)
+
+        local hum = Instance.new("Humanoid")
+        hum.MaxHealth = 100
+        hum.Health = 100
+        hum.Parent = npc
+
+        local prompt = Instance.new("ProximityPrompt")
+        prompt.ActionText = "Talk"
+        prompt.ObjectText = titleText
+        prompt.MaxActivationDistance = 10
+        prompt:SetAttribute("QuestId", questId)
+        prompt.Parent = torso
+
+        local bb = Instance.new("BillboardGui")
+        bb.Size = UDim2.new(0, 160, 0, 40)
+        bb.StudsOffset = Vector3.new(0, 3.5, 0)
+        bb.AlwaysOnTop = true
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, 0, 1, 0)
+        lbl.BackgroundTransparency = 1
+        lbl.Text = "💬 " .. titleText
+        lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+        lbl.TextStrokeTransparency = 0.2
+        lbl.Font = Enum.Font.FredokaOne
+        lbl.TextSize = 15
+        lbl.Parent = bb
+        bb.Parent = head
+
+        npc.PrimaryPart = torso
+    end
+
+    buildNPC("Gardener Bob", Vector3.new(-40, 1.6, -10), "DailyCuts", "Gardener Bob")
+    buildNPC("Farmer Joe", Vector3.new(-25, 1.6, -50), "EarnCoins", "Farmer Joe")
+    buildNPC("Manager Chloe", Vector3.new(40, 1.6, -10), "UpgradeAny", "Manager Chloe")
+end
+
+function MapService:BuildZones(zonesFolder)
+    for zoneId, zCfg in ipairs(GameConfig.Zones) do
+        local zm = Instance.new("Model")
+        zm.Name = zCfg.Key or ("Zone" .. tostring(zoneId))
+        zm.Parent = zonesFolder
+
+        -- 1. Main Themed Ground Platform
+        local groundMat = Enum.Material.Grass
+        if zoneId == 3 then groundMat = Enum.Material.Sand end
+        if zoneId == 4 then groundMat = Enum.Material.Slate end
+        if zoneId == 5 then groundMat = Enum.Material.Marble end
+        if zoneId == 6 then groundMat = Enum.Material.Neon end
+
+        local platform = createAnchoredPart("GroundPlatform", Vector3.new(180, 3, 180), CFrame.new(zCfg.CenterPosition), zCfg.GrassColor, groundMat, zm, true)
+
+        -- 2. Barrier Forcefield Gate
+        local barrier = createAnchoredPart("Barrier", Vector3.new(28, 16, 2), CFrame.new(zCfg.GatePosition + Vector3.new(0, 8, 0)), zCfg.ThemeColor, Enum.Material.ForceField, zm, (zCfg.Cost > 0))
+        barrier:SetAttribute("ZoneId", zoneId)
+        barrier.Transparency = (zCfg.Cost > 0 and 0.45 or 0.95)
+
+        local barrierBb = Instance.new("BillboardGui")
+        barrierBb.Size = UDim2.new(0, 240, 0, 60)
+        barrierBb.StudsOffset = Vector3.new(0, 8, 0)
+        barrierBb.AlwaysOnTop = true
+        local barrierLbl = Instance.new("TextLabel")
+        barrierLbl.Size = UDim2.new(1, 0, 1, 0)
+        barrierLbl.BackgroundTransparency = 1
+        if zCfg.Cost > 0 then
+            barrierLbl.Text = "🔒 " .. zCfg.Name .. "\nUnlock: " .. tostring(zCfg.Cost) .. " Coins"
+            barrierLbl.TextColor3 = Color3.fromRGB(255, 215, 60)
+        else
+            barrierLbl.Text = "🌟 " .. zCfg.Name .. " (Starter Area)"
+            barrierLbl.TextColor3 = Color3.fromRGB(100, 255, 140)
+        end
+        barrierLbl.TextStrokeTransparency = 0.2
+        barrierLbl.Font = Enum.Font.FredokaOne
+        barrierLbl.TextSize = 16
+        barrierLbl.Parent = barrierBb
+        barrierBb.Parent = barrier
+
+        if zCfg.Cost > 0 then
+            local prompt = Instance.new("ProximityPrompt")
+            prompt.ActionText = "Unlock for " .. tostring(zCfg.Cost) .. " Coins"
+            prompt.ObjectText = zCfg.Name
+            prompt.MaxActivationDistance = 14
+            prompt.Parent = barrier
+        end
+
+        -- 3. ReturnPad
+        local returnPad = createAnchoredPart("ReturnPad", Vector3.new(10, 1, 10), CFrame.new(zCfg.CenterPosition + Vector3.new(0, 1.6, -70)), Color3.fromRGB(240, 70, 210), Enum.Material.Neon, zm, true)
+        local returnBb = Instance.new("BillboardGui")
+        returnBb.Size = UDim2.new(0, 180, 0, 40)
+        returnBb.StudsOffset = Vector3.new(0, 4, 0)
+        returnBb.AlwaysOnTop = true
+        local returnLbl = Instance.new("TextLabel")
+        returnLbl.Size = UDim2.new(1, 0, 1, 0)
+        returnLbl.BackgroundTransparency = 1
+        returnLbl.Text = "🏠 RETURN TO HUB"
+        returnLbl.TextColor3 = Color3.fromRGB(255, 230, 250)
+        returnLbl.TextStrokeTransparency = 0.2
+        returnLbl.Font = Enum.Font.FredokaOne
+        returnLbl.TextSize = 15
+        returnLbl.Parent = returnBb
+        returnBb.Parent = returnPad
+
+        -- 4. Thematic scenery
+        for propIdx = 1, 6 do
+            local angle = (propIdx / 6) * math.pi * 2
+            local propPos = zCfg.CenterPosition + Vector3.new(math.cos(angle) * 75, 1.5, math.sin(angle) * 75)
+            
+            if zoneId == 1 or zoneId == 2 then
+                -- Trees / wind markers
+                local trunk = createAnchoredPart("Trunk", Vector3.new(2, 10, 2), CFrame.new(propPos + Vector3.new(0, 5, 0)), Color3.fromRGB(110, 70, 40), Enum.Material.Wood, zm, true)
+                local leaves = createAnchoredPart("Leaves", Vector3.new(8, 8, 8), CFrame.new(propPos + Vector3.new(0, 12, 0)), zCfg.ThemeColor, Enum.Material.Grass, zm, true)
+            elseif zoneId == 3 then
+                -- Savanna rocks
+                createAnchoredPart("Rock", Vector3.new(10, 8, 10), CFrame.new(propPos + Vector3.new(0, 4, 0)), Color3.fromRGB(180, 120, 70), Enum.Material.Slate, zm, true)
+            elseif zoneId == 4 then
+                -- Glowing mushrooms
+                local stem = createAnchoredPart("MushroomStem", Vector3.new(2, 8, 2), CFrame.new(propPos + Vector3.new(0, 4, 0)), Color3.fromRGB(230, 230, 240), Enum.Material.SmoothPlastic, zm, true)
+                local cap = createAnchoredPart("MushroomCap", Vector3.new(10, 3, 10), CFrame.new(propPos + Vector3.new(0, 9, 0)), Color3.fromRGB(80, 220, 255), Enum.Material.Neon, zm, true)
+            elseif zoneId == 5 then
+                -- Giant amethyst crystals
+                createAnchoredPart("CrystalSpike", Vector3.new(4, 16, 4), CFrame.new(propPos + Vector3.new(0, 8, 0)) * CFrame.Angles(0, math.rad(propIdx * 30), math.rad(15)), Color3.fromRGB(210, 90, 255), Enum.Material.Neon, zm, true)
+            else
+                -- Cosmic Nebula asteroids
+                createAnchoredPart("Asteroid", Vector3.new(8, 8, 8), CFrame.new(propPos + Vector3.new(0, 14, 0)), Color3.fromRGB(50, 230, 255), Enum.Material.Neon, zm, true)
+            end
+        end
+    end
+end
+
+function MapService:BuildGrassFields(grassFieldsFolder)
+    local totalClumpCount = 0
+
+    for zoneId, zCfg in ipairs(GameConfig.Zones) do
+        local zFolder = Instance.new("Folder")
+        zFolder.Name = zCfg.Key or ("Zone" .. tostring(zoneId))
+        zFolder.Parent = grassFieldsFolder
+
+        -- 50 clumps per zone = 300 interactive clumps!
+        local rows = 7
+        local cols = 7
+        local spacing = 18
+
+        for r = 1, rows do
+            for c = 1, cols do
+                totalClumpCount = totalClumpCount + 1
+                local cid = totalClumpCount
+
+                local offsetX = (c - (cols / 2)) * spacing + (math.random(-3, 3))
+                local offsetZ = (r - (rows / 2)) * spacing + (math.random(-3, 3))
+                local clumpCenter = zCfg.CenterPosition + Vector3.new(offsetX, 1.5, offsetZ)
+
+                -- Variety roll
+                local varietyName = "Normal"
+                local roll = math.random(1, 100)
+                if zoneId == 1 then
+                    varietyName = (roll <= 80) and "Normal" or "Thick"
+                elseif zoneId == 2 then
+                    varietyName = (roll <= 60) and "Normal" or ((roll <= 90) and "Thick" or "Golden")
+                elseif zoneId == 3 then
+                    varietyName = (roll <= 40) and "Normal" or ((roll <= 80) and "Thick" or "Golden")
+                elseif zoneId == 4 then
+                    varietyName = (roll <= 30) and "Thick" or ((roll <= 85) and "Golden" or "Magical")
+                elseif zoneId == 5 then
+                    varietyName = (roll <= 20) and "Thick" or ((roll <= 75) and "Golden" or "Magical")
+                else
+                    varietyName = (roll <= 50) and "Golden" or "Magical"
+                end
+
+                local vCfg = GameConfig.GrassVarieties[varietyName]
+                local baseColor = vCfg.ColorOverride or zCfg.GrassColor
+                local maxHp = (zoneId * 2) * (vCfg.Multiplier or 1)
+
+                local cm = Instance.new("Model")
+                cm.Name = "Clump_" .. tostring(cid)
+                cm:SetAttribute("ClumpId", cid)
+                cm:SetAttribute("ZoneId", zoneId)
+                cm:SetAttribute("Variety", varietyName)
+                cm:SetAttribute("Health", maxHp)
+                cm:SetAttribute("MaxHealth", maxHp)
+
+                -- Root part (PrimaryPart)
+                local root = createAnchoredPart("Root", Vector3.new(1.2, 0.4, 1.2), CFrame.new(clumpCenter), baseColor, Enum.Material.Grass, cm, false)
+                root.Transparency = 1
+                cm.PrimaryPart = root
+
+                -- 4-5 stylized blades
+                for bladeIdx = 1, 4 do
+                    local ang = (bladeIdx / 4) * math.pi * 2
+                    local tilt = math.rad(math.random(15, 30))
+                    local bSize = Vector3.new(0.3, math.random(25, 45) / 10, 0.6)
+                    local bladeMat = (varietyName == "Golden" or varietyName == "Magical") and Enum.Material.Neon or Enum.Material.Grass
+                    
+                    local blade = createAnchoredPart("Blade" .. bladeIdx, bSize, CFrame.new(clumpCenter + Vector3.new(math.cos(ang) * 0.4, bSize.Y / 2, math.sin(ang) * 0.4)) * CFrame.Angles(0, ang, tilt), baseColor, bladeMat, cm, false)
+                end
+
+                -- Particle emitter for rare grass
+                if varietyName == "Golden" or varietyName == "Magical" then
+                    local att = Instance.new("Attachment")
+                    att.Parent = root
+                    local pe = Instance.new("ParticleEmitter")
+                    pe.Rate = 5
+                    pe.Speed = NumberRange.new(2, 4)
+                    pe.Lifetime = NumberRange.new(1, 2)
+                    pe.Color = ColorSequence.new(baseColor)
+                    pe.Parent = att
+                end
+
+                cm.Parent = zFolder
+            end
+        end
+    end
+end
+
+function MapService:Init()
+    local map = Workspace:FindFirstChild("Map")
+    if not map then
+        map = Instance.new("Folder")
+        map.Name = "Map"
+        map.Parent = Workspace
+    end
+
+    local hub = map:FindFirstChild("Hub")
+    if not hub then
+        hub = Instance.new("Model")
+        hub.Name = "Hub"
+        hub.Parent = map
+        self:BuildHub(hub)
+    end
+
+    local zones = map:FindFirstChild("Zones")
+    if not zones then
+        zones = Instance.new("Folder")
+        zones.Name = "Zones"
+        zones.Parent = map
+        self:BuildZones(zones)
+    end
+
+    local grassFields = map:FindFirstChild("GrassFields")
+    if not grassFields then
+        grassFields = Instance.new("Folder")
+        grassFields.Name = "GrassFields"
+        grassFields.Parent = map
+        self:BuildGrassFields(grassFields)
+    end
+
+    print("[MapService] Complete Lawn Legends World (Hub, 6 Themed Biomes, 300+ Grass Clumps) built successfully!")
+end
+
+return MapService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="17">
+        <Properties>
+          <string name="Name">NetworkService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local NetworkService = {}
+
+local REMOTE_EVENTS = {
+    "CutGrassRequest",
+    "CutGrassEffect",
+    "SellGrassRequest",
+    "BuyToolRequest",
+    "BuyBackpackRequest",
+    "BuyUpgradeRequest",
+    "HatchEggRequest",
+    "EquipPetRequest",
+    "UnequipPetRequest",
+    "ClaimDailyRewardRequest",
+    "ClaimQuestRequest",
+    "RebirthRequest",
+    "UnlockZoneRequest",
+    "SyncPlayerData",
+    "ShowNotification",
+    "FloatingTextRemote"
+}
+
+local REMOTE_FUNCTIONS = {
+    "GetPlayerData"
+}
+
+function NetworkService:Init()
+    local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+    if not remotes then
+        remotes = Instance.new("Folder")
+        remotes.Name = "Remotes"
+        remotes.Parent = ReplicatedStorage
+    end
+
+    for _, name in ipairs(REMOTE_EVENTS) do
+        if not remotes:FindFirstChild(name) then
+            local re = Instance.new("RemoteEvent")
+            re.Name = name
+            re.Parent = remotes
+        end
+    end
+
+    for _, name in ipairs(REMOTE_FUNCTIONS) do
+        if not remotes:FindFirstChild(name) then
+            local rf = Instance.new("RemoteFunction")
+            rf.Name = name
+            rf.Parent = remotes
+        end
+    end
+
+    print("[NetworkService] All " .. (#REMOTE_EVENTS + #REMOTE_FUNCTIONS) .. " Remotes initialized successfully!")
+end
+
+return NetworkService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="18">
+        <Properties>
+          <string name="Name">PetService</string>
+          <string name="Source"><![CDATA[local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local EquipmentService = require(script.Parent:WaitForChild("EquipmentService"))
+
+local PetService = {}
+
+function PetService:Init()
+    remotes.HatchEggRequest.OnServerEvent:Connect(function(player)
+        self:HatchEgg(player)
+    end)
+    remotes.EquipPetRequest.OnServerEvent:Connect(function(player, uniqueId)
+        self:EquipPet(player, uniqueId)
+    end)
+    remotes.UnequipPetRequest.OnServerEvent:Connect(function(player, uniqueId)
+        self:UnequipPet(player, uniqueId)
+    end)
+end
+
+function PetService:HatchEgg(player)
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local cost = GameConfig.EggCost or 1000
+    if data.Coins < cost then
+        remotes.ShowNotification:FireClient(player, "Not enough coins! (1,000 Coins needed)", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Coins = data.Coins - cost
+    
+    local roll = math.random(1, 100)
+    local selectedId = "Rabbit"
+    if roll <= 1 then
+        selectedId = "MagicalDeer"
+    elseif roll <= 6 then
+        selectedId = "GrassDragon"
+    elseif roll <= 20 then
+        selectedId = "GoldenBee"
+    elseif roll <= 50 then
+        selectedId = "GardenCat"
+    else
+        selectedId = "Rabbit"
+    end
+    
+    local petCfg = GameConfig.Pets[selectedId]
+    local newPet = {
+        UniqueId = HttpService:GenerateGUID(false),
+        Id = selectedId,
+        Level = 1
+    }
+    
+    table.insert(data.Pets, newPet)
+    
+    if #data.EquippedPets < GameConfig.MaxEquippedPets then
+        table.insert(data.EquippedPets, newPet.UniqueId)
+        EquipmentService:UpdateSpeed(player, data)
+    end
+    
+    DataService:Sync(player)
+    
+    local rarityColors = {
+        Common = Color3.fromRGB(200, 200, 200),
+        Uncommon = Color3.fromRGB(80, 220, 80),
+        Rare = Color3.fromRGB(60, 150, 255),
+        Epic = Color3.fromRGB(180, 60, 240),
+        Legendary = Color3.fromRGB(255, 215, 0)
+    }
+    local col = rarityColors[petCfg.Rarity] or Color3.fromRGB(255, 255, 255)
+    remotes.ShowNotification:FireClient(player, "🐣 HATCHED: [" .. petCfg.Rarity .. "] " .. petCfg.Name .. "!", col)
+    remotes.PlayWorldSound:FireClient(player, "HatchEgg")
+end
+
+function PetService:EquipPet(player, uniqueId)
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local owns = false
+    for _, p in ipairs(data.Pets) do
+        if p.UniqueId == uniqueId then
+            owns = true
+            break
+        end
+    end
+    if not owns then return end
+    
+    for _, id in ipairs(data.EquippedPets) do
+        if id == uniqueId then return end
+    end
+    
+    if #data.EquippedPets >= GameConfig.MaxEquippedPets then
+        remotes.ShowNotification:FireClient(player, "Max 3 pets equipped! Unequip one first.", Color3.fromRGB(255, 120, 120))
+        return
+    end
+    
+    table.insert(data.EquippedPets, uniqueId)
+    EquipmentService:UpdateSpeed(player, data)
+    DataService:Sync(player)
+end
+
+function PetService:UnequipPet(player, uniqueId)
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    for i, id in ipairs(data.EquippedPets) do
+        if id == uniqueId then
+            table.remove(data.EquippedPets, i)
+            break
+        end
+    end
+    
+    EquipmentService:UpdateSpeed(player, data)
+    DataService:Sync(player)
+end
+
+return PetService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="19">
+        <Properties>
+          <string name="Name">QuestService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+
+local QuestService = {}
+
+function QuestService:Init()
+    remotes.ClaimQuestRequest.OnServerEvent:Connect(function(player, questId)
+        self:ClaimQuest(player, questId)
+    end)
+end
+
+function QuestService:CheckQuestProgress(player, questType, increment, absoluteVal)
+    local data = DataService:Get(player)
+    if not data or not data.Quests then return end
+    
+    local anyChanged = false
+    
+    for qId, qCfg in pairs(GameConfig.Quests) do
+        local sId = tostring(qId)
+        local qState = data.Quests[sId]
+        if not qState then
+            qState = { Progress = 0, Completed = false, Claimed = false }
+            data.Quests[sId] = qState
+        end
+        
+        if not qState.Completed and qCfg.Type == questType then
+            if absoluteVal then
+                qState.Progress = absoluteVal
+            else
+                qState.Progress = (qState.Progress or 0) + (increment or 1)
+            end
+            
+            if qState.Progress >= qCfg.Target then
+                qState.Progress = qCfg.Target
+                qState.Completed = true
+                remotes.ShowNotification:FireClient(player, "🏆 QUEST COMPLETE: " .. qCfg.Title .. "! Claim in Quests menu.", Color3.fromRGB(100, 255, 100))
+                remotes.PlayWorldSound:FireClient(player, "QuestComplete")
+            end
+            anyChanged = true
+        end
+    end
+    
+    if anyChanged then
+        DataService:Sync(player)
+    end
+end
+
+function QuestService:OnGrassCut(player, amount, variety)
+    self:CheckQuestProgress(player, "CutGrass", amount)
+    if variety == "Golden" then
+        self:CheckQuestProgress(player, "CutGolden", 1)
+    end
+end
+
+function QuestService:OnGrassSold(player, amount)
+    self:CheckQuestProgress(player, "SellTimes", 1)
+end
+
+function QuestService:OnCoinsEarned(player, totalCoins)
+    self:CheckQuestProgress(player, "TotalCoins", nil, totalCoins)
+end
+
+function QuestService:OnUpgradePurchased(player)
+    self:CheckQuestProgress(player, "BuyUpgrades", 1)
+end
+
+function QuestService:OnZoneUnlocked(player, zoneId)
+    if zoneId >= 2 then
+        self:CheckQuestProgress(player, "WorldExplorer", 1)
+    end
+end
+
+function QuestService:ClaimQuest(player, questId)
+    local qCfg = GameConfig.Quests[tonumber(questId)]
+    if not qCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data or not data.Quests then return end
+    
+    local sId = tostring(questId)
+    local qState = data.Quests[sId]
+    if not qState or not qState.Completed or qState.Claimed then
+        return
+    end
+    
+    qState.Claimed = true
+    data.Coins = data.Coins + qCfg.RewardCoins
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Reward Claimed: +" .. tostring(qCfg.RewardCoins) .. " Coins!", Color3.fromRGB(255, 215, 0))
+    remotes.PlayWorldSound:FireClient(player, "DailyReward")
+end
+
+return QuestService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="20">
+        <Properties>
+          <string name="Name">RebirthService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local EquipmentService = require(script.Parent:WaitForChild("EquipmentService"))
+
+local RebirthService = {}
+
+function RebirthService:Init()
+    remotes.RebirthRequest.OnServerEvent:Connect(function(player)
+        self:DoRebirth(player)
+    end)
+end
+
+function RebirthService:GetRebirthCost(currentRebirths)
+    local cfg = GameConfig.Rebirth
+    return math.floor(cfg.BaseCost * (cfg.CostMultiplier ^ (currentRebirths or 0)))
+end
+
+function RebirthService:DoRebirth(player)
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local currentRebirths = data.Rebirths or 0
+    local cost = self:GetRebirthCost(currentRebirths)
+    
+    if data.Coins < cost then
+        remotes.ShowNotification:FireClient(player, "Need " .. tostring(cost) .. " Coins to Rebirth!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Rebirths = currentRebirths + 1
+    data.RebirthPoints = (data.RebirthPoints or 0) + 1
+    data.Coins = 0
+    data.Grass = 0
+    data.EquippedTool = 1
+    data.EquippedBackpack = 1
+    
+    EquipmentService:ApplyEquipment(player, data)
+    DataService:Sync(player)
+    
+    local msg = "🌟 " .. player.DisplayName .. " HAS REBIRTHED! (Rebirth " .. tostring(data.Rebirths) .. ") 🌟"
+    remotes.ShowNotification:FireAllClients(msg, Color3.fromRGB(255, 215, 0))
+    remotes.PlayWorldSound:FireClient(player, "RebirthFanfare")
+end
+
+return RebirthService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="21">
+        <Properties>
+          <string name="Name">SellingService</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
+
+local SellingService = {}
+
+function SellingService:Init()
+    local sellPad = Workspace:WaitForChild("Map"):WaitForChild("Hub"):WaitForChild("SellStationPad")
+    
+    local debounce = {}
+    sellPad.Touched:Connect(function(hit)
+        local char = hit.Parent
+        local player = Players:GetPlayerFromCharacter(char)
+        if not player then return end
+        
+        local now = os.clock()
+        if debounce[player] and (now - debounce[player]) < 1.0 then return end
+        debounce[player] = now
+        
+        self:SellGrass(player)
+    end)
+    
+    remotes.SellGrassRequest.OnServerEvent:Connect(function(player)
+        local char = player.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+        
+        local dist = (hrp.Position - sellPad.Position).Magnitude
+        if dist > 25 then return end
+        
+        self:SellGrass(player)
+    end)
+end
+
+function SellingService:SellGrass(player)
+    local data = DataService:Get(player)
+    if not data or data.Grass <= 0 then return end
+    
+    local grassSold = data.Grass
+    local grassRate = 1.0
+    
+    local rebirths = data.Rebirths or 0
+    local rebirthMult = 1 + (rebirths * GameConfig.Rebirth.MultiplierPerRebirth)
+    
+    local petBonus = 0
+    if data.EquippedPets and data.Pets then
+        for _, uId in ipairs(data.EquippedPets) do
+            for _, p in ipairs(data.Pets) do
+                if p.UniqueId == uId then
+                    local pCfg = GameConfig.Pets[p.Id]
+                    if pCfg and pCfg.CoinBonus then
+                        petBonus = petBonus + pCfg.CoinBonus
+                    end
+                end
+            end
+        end
+    end
+    
+    local totalCoins = math.floor(grassSold * grassRate * rebirthMult * (1 + petBonus))
+    totalCoins = math.max(totalCoins, 1)
+    
+    data.Grass = 0
+    data.Coins = data.Coins + totalCoins
+    data.Stats.TotalCoinsEarned = (data.Stats.TotalCoinsEarned or 0) + totalCoins
+    data.Stats.TotalSales = (data.Stats.TotalSales or 0) + 1
+    
+    QuestService:OnGrassSold(player, grassSold)
+    QuestService:OnCoinsEarned(player, data.Stats.TotalCoinsEarned)
+    
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "+" .. tostring(totalCoins) .. " Coins!", Color3.fromRGB(255, 220, 50))
+    remotes.PlayWorldSound:FireClient(player, "SellChime")
+end
+
+return SellingService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="22">
+        <Properties>
+          <string name="Name">ShopService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local EquipmentService = require(script.Parent:WaitForChild("EquipmentService"))
+
+local ShopService = {}
+
+function ShopService:Init()
+    remotes.BuyToolRequest.OnServerEvent:Connect(function(player, toolId)
+        self:BuyTool(player, toolId)
+    end)
+    remotes.EquipToolRequest.OnServerEvent:Connect(function(player, toolId)
+        self:EquipTool(player, toolId)
+    end)
+    remotes.BuyBackpackRequest.OnServerEvent:Connect(function(player, bpId)
+        self:BuyBackpack(player, bpId)
+    end)
+    remotes.EquipBackpackRequest.OnServerEvent:Connect(function(player, bpId)
+        self:EquipBackpack(player, bpId)
+    end)
+end
+
+function ShopService:BuyTool(player, toolId)
+    local toolCfg = GameConfig.Tools[toolId]
+    if not toolCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local sId = tostring(toolId)
+    if data.OwnedTools[sId] then
+        self:EquipTool(player, toolId)
+        return
+    end
+    
+    if data.Coins < toolCfg.Cost then
+        remotes.ShowNotification:FireClient(player, "Not enough coins!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Coins = data.Coins - toolCfg.Cost
+    data.OwnedTools[sId] = true
+    data.EquippedTool = toolId
+    
+    EquipmentService:ApplyEquipment(player, data)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Purchased & Equipped " .. toolCfg.Name .. "!", Color3.fromRGB(80, 255, 120))
+    remotes.PlayWorldSound:FireClient(player, "BuyUpgrade")
+end
+
+function ShopService:EquipTool(player, toolId)
+    local toolCfg = GameConfig.Tools[toolId]
+    if not toolCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local sId = tostring(toolId)
+    if not data.OwnedTools[sId] then return end
+    
+    data.EquippedTool = toolId
+    EquipmentService:ApplyEquipment(player, data)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Equipped " .. toolCfg.Name .. "!", Color3.fromRGB(100, 200, 255))
+end
+
+function ShopService:BuyBackpack(player, bpId)
+    local bpCfg = GameConfig.Backpacks[bpId]
+    if not bpCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local sId = tostring(bpId)
+    if data.OwnedBackpacks[sId] then
+        self:EquipBackpack(player, bpId)
+        return
+    end
+    
+    if data.Coins < bpCfg.Cost then
+        remotes.ShowNotification:FireClient(player, "Not enough coins!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Coins = data.Coins - bpCfg.Cost
+    data.OwnedBackpacks[sId] = true
+    data.EquippedBackpack = bpId
+    
+    EquipmentService:ApplyEquipment(player, data)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Purchased & Equipped " .. bpCfg.Name .. "!", Color3.fromRGB(80, 255, 120))
+    remotes.PlayWorldSound:FireClient(player, "BuyUpgrade")
+end
+
+function ShopService:EquipBackpack(player, bpId)
+    local bpCfg = GameConfig.Backpacks[bpId]
+    if not bpCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local sId = tostring(bpId)
+    if not data.OwnedBackpacks[sId] then return end
+    
+    data.EquippedBackpack = bpId
+    EquipmentService:ApplyEquipment(player, data)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Equipped " .. bpCfg.Name .. "!", Color3.fromRGB(100, 200, 255))
+end
+
+return ShopService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="23">
+        <Properties>
+          <string name="Name">UpgradeService</string>
+          <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local EquipmentService = require(script.Parent:WaitForChild("EquipmentService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
+
+local UpgradeService = {}
+
+function UpgradeService:Init()
+    remotes.BuyUpgradeRequest.OnServerEvent:Connect(function(player, upgradeKey)
+        self:BuyUpgrade(player, upgradeKey)
+    end)
+end
+
+function UpgradeService:GetUpgradeCost(upgradeKey, currentLevel)
+    local cfg = GameConfig.Upgrades[upgradeKey]
+    if not cfg then return 0 end
+    return math.floor(cfg.BaseCost * (cfg.CostMultiplier ^ currentLevel))
+end
+
+function UpgradeService:BuyUpgrade(player, upgradeKey)
+    local cfg = GameConfig.Upgrades[upgradeKey]
+    if not cfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local currentLevel = (data.Upgrades and data.Upgrades[upgradeKey]) or 0
+    if currentLevel >= cfg.MaxLevel then
+        remotes.ShowNotification:FireClient(player, "Upgrade is already at max level!", Color3.fromRGB(255, 180, 50))
+        return
+    end
+    
+    local cost = self:GetUpgradeCost(upgradeKey, currentLevel)
+    if data.Coins < cost then
+        remotes.ShowNotification:FireClient(player, "Not enough coins for upgrade!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Coins = data.Coins - cost
+    data.Upgrades[upgradeKey] = currentLevel + 1
+    
+    if upgradeKey == "MovementSpeed" then
+        EquipmentService:UpdateSpeed(player, data)
+    end
+    
+    QuestService:OnUpgradePurchased(player)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "Upgraded " .. cfg.Name .. " to Lv. " .. tostring(currentLevel + 1) .. "!", Color3.fromRGB(80, 255, 120))
+    remotes.PlayWorldSound:FireClient(player, "BuyUpgrade")
+end
+
+return UpgradeService
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="24">
+        <Properties>
+          <string name="Name">ZoneService</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
+
+local ZoneService = {}
+
+function ZoneService:Init()
+    remotes.UnlockZoneRequest.OnServerEvent:Connect(function(player, zoneId)
+        self:UnlockZone(player, zoneId)
+    end)
+    
+    local zonesFolder = Workspace:WaitForChild("Map"):WaitForChild("Zones")
+    for _, zModel in ipairs(zonesFolder:GetChildren()) do
+        local pad = zModel:FindFirstChild("ReturnPad")
+        if pad then
+            local debounce = {}
+            pad.Touched:Connect(function(hit)
+                local char = hit.Parent
+                local player = Players:GetPlayerFromCharacter(char)
+                if not player then return end
+                
+                local now = os.clock()
+                if debounce[player] and (now - debounce[player]) < 2.0 then return end
+                debounce[player] = now
+                
+                local hrp = char:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    hrp.CFrame = CFrame.new(0, 4, -28)
+                end
+            end)
+        end
+    end
+end
+
+function ZoneService:UnlockZone(player, zoneId)
+    local zoneCfg = GameConfig.Zones[zoneId]
+    if not zoneCfg then return end
+    
+    local data = DataService:Get(player)
+    if not data then return end
+    
+    local sId = tostring(zoneId)
+    if data.UnlockedZones[sId] then
+        remotes.ShowNotification:FireClient(player, "Zone is already unlocked!", Color3.fromRGB(100, 200, 255))
+        return
+    end
+    
+    if data.Coins < zoneCfg.Cost then
+        remotes.ShowNotification:FireClient(player, "Need " .. tostring(zoneCfg.Cost) .. " Coins to unlock!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    data.Coins = data.Coins - zoneCfg.Cost
+    data.UnlockedZones[sId] = true
+    
+    QuestService:OnZoneUnlocked(player, zoneId)
+    DataService:Sync(player)
+    
+    remotes.ShowNotification:FireClient(player, "🎉 UNLOCKED: " .. zoneCfg.Name .. "!", Color3.fromRGB(255, 215, 0))
+    remotes.PlayWorldSound:FireClient(player, "UnlockZone")
+end
+
+return ZoneService
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="25">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="26">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="27">
+        <Properties>
+          <string name="Name">ClientMain</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+
+local player = Players.LocalPlayer
+local controllers = script.Parent:WaitForChild("Controllers")
+
+local DataController = require(controllers:WaitForChild("DataController"))
+local ToolController = require(controllers:WaitForChild("ToolController"))
+local GrassClientEffects = require(controllers:WaitForChild("GrassClientEffects"))
+local PetClientController = require(controllers:WaitForChild("PetClientController"))
+local UIController = require(controllers:WaitForChild("UIController"))
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+-- Initialize controllers
+DataController:Init()
+GrassClientEffects:Init()
+PetClientController:Init(DataController)
+ToolController:Init(DataController)
+UIController:Init(DataController, ToolController)
+
+print("[ClientMain] Lawn Legends Client Controllers initialized!")
+
+-- Proximity Prompt trigger on NPCs
+ProximityPromptService.PromptTriggered:Connect(function(prompt, triggerPlayer)
+    if triggerPlayer == player then
+        local qId = prompt:GetAttribute("QuestId")
+        if qId then
+            UIController:OpenModal("Quests")
+        end
+    end
+end)
+
+-- Zone barriers update based on player unlocked zones
+local function updateBarriers(data)
+    if not data or not data.UnlockedZones then return end
+    local zonesFolder = Workspace:FindFirstChild("Map") and Workspace.Map:FindFirstChild("Zones")
+    if not zonesFolder then return end
+    
+    for _, zModel in ipairs(zonesFolder:GetChildren()) do
+        local barrier = zModel:FindFirstChild("Barrier", true)
+        if barrier then
+            local zId = barrier:GetAttribute("ZoneId")
+            local isUnlocked = (data.UnlockedZones[tostring(zId)] or data.UnlockedZones[zId]) == true
+            if isUnlocked then
+                barrier.CanCollide = false
+                barrier.Transparency = 0.95
+            else
+                barrier.CanCollide = true
+                barrier.Transparency = 0.4
+            end
+        end
+    end
+end
+
+DataController:OnDataChanged(function(data)
+    updateBarriers(data)
+end)
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="28">
+        <Properties>
+          <string name="Name">Controllers</string>
+        </Properties>
+        <Item class="ModuleScript" referent="29">
+          <Properties>
+            <string name="Name">DataController</string>
+            <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local DataController = {}
+local currentData = nil
+local listeners = {}
+
+function DataController:Init()
+    remotes.DataSync.OnClientEvent:Connect(function(newData)
+        currentData = newData
+        for _, cb in ipairs(listeners) do
+            task.spawn(cb, currentData)
+        end
+    end)
+    
+    -- Fetch immediate initial data from server
+    task.spawn(function()
+        local getRemote = remotes:WaitForChild("GetServerData", 5)
+        if getRemote and getRemote:IsA("RemoteFunction") then
+            local initialData = getRemote:InvokeServer()
+            if initialData then
+                currentData = initialData
+                for _, cb in ipairs(listeners) do
+                    task.spawn(cb, currentData)
+                end
+            end
+        end
+    end)
+end
+
+function DataController:GetData()
+    if not currentData then
+        local getRemote = remotes:FindFirstChild("GetServerData")
+        if getRemote and getRemote:IsA("RemoteFunction") then
+            local ok, res = pcall(function()
+                return getRemote:InvokeServer()
+            end)
+            if ok and res then
+                currentData = res
+            end
+        end
+    end
+    return currentData
+end
+
+function DataController:OnDataChanged(callback)
+    table.insert(listeners, callback)
+    if currentData then
+        task.spawn(callback, currentData)
+    else
+        task.spawn(function()
+            local d = self:GetData()
+            if d then callback(d) end
+        end)
+    end
+end
+
+function DataController:GetMaxCapacity()
+    local data = self:GetData()
+    if not data then return 25 end
+    local bpCfg = GameConfig.Backpacks[data.EquippedBackpack or 1]
+    local baseCap = bpCfg and bpCfg.Capacity or 25
+    local capLvl = (data.Upgrades and data.Upgrades.BackpackCapacity) or 0
+    local capMult = 1 + (capLvl * 0.20)
+    
+    local petBonus = 0
+    if data.EquippedPets and data.Pets then
+        for _, uId in ipairs(data.EquippedPets) do
+            for _, p in ipairs(data.Pets) do
+                if p.UniqueId == uId then
+                    local pCfg = GameConfig.Pets[p.Id]
+                    if pCfg and pCfg.CapacityBonus then
+                        petBonus = petBonus + pCfg.CapacityBonus
+                    end
+                end
+            end
+        end
+    end
+    
+    return math.floor(baseCap * capMult * (1 + petBonus))
+end
+
+return DataController
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="30">
+          <Properties>
+            <string name="Name">GrassClientEffects</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local player = Players.LocalPlayer
+
+local GrassClientEffects = {}
+local clumpCache = {}
+
+function GrassClientEffects:Init()
+    local grassFolder = Workspace:WaitForChild("Map"):WaitForChild("GrassFields")
+    for _, zFolder in ipairs(grassFolder:GetChildren()) do
+        for _, clump in ipairs(zFolder:GetChildren()) do
+            local cid = clump:GetAttribute("ClumpId")
+            if cid then
+                clumpCache[cid] = clump
+            end
+        end
+    end
+    
+    remotes.GrassCutEffect.OnClientEvent:Connect(function(clumpId, amount, variety, cutter)
+        self:OnGrassEffect(clumpId, amount, variety, cutter)
+    end)
+end
+
+function GrassClientEffects:OnGrassEffect(clumpId, amount, variety, cutter)
+    local clump = clumpCache[clumpId]
+    if not clump then return end
+    
+    local blade1 = clump:FindFirstChild("Blade1")
+    local blade2 = clump:FindFirstChild("Blade2")
+    local origH = clump:GetAttribute("BladeHeight") or 3.0
+    
+    if variety == "Regrow" then
+        -- Regrow animation
+        if blade1 then
+            local t = TweenService:Create(blade1, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                Size = Vector3.new(0.6, origH, 1.8)
+            })
+            t:Play()
+        end
+        if blade2 then
+            local t = TweenService:Create(blade2, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                Size = Vector3.new(0.6, origH * 0.9, 1.8)
+            })
+            t:Play()
+        end
+    else
+        -- Cut animation
+        if blade1 then
+            local t = TweenService:Create(blade1, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Size = Vector3.new(0.6, 0.15, 1.8)
+            })
+            t:Play()
+        end
+        if blade2 then
+            local t = TweenService:Create(blade2, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Size = Vector3.new(0.6, 0.15, 1.8)
+            })
+            t:Play()
+        end
+        
+        -- Spawn floating text for local player
+        if cutter == player and amount > 0 and clump.PrimaryPart then
+            local bb = Instance.new("BillboardGui")
+            bb.Size = UDim2.new(0, 140, 0, 40)
+            bb.StudsOffset = Vector3.new(0, 2, 0)
+            bb.AlwaysOnTop = true
+            
+            local lbl = Instance.new("TextLabel")
+            lbl.Size = UDim2.new(1, 0, 1, 0)
+            lbl.BackgroundTransparency = 1
+            lbl.Font = Enum.Font.FredokaOne
+            lbl.TextScaled = true
+            lbl.TextStrokeTransparency = 0
+            lbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+            lbl.Text = "+" .. tostring(amount) .. " Grass"
+            
+            if variety == "Golden" then
+                lbl.TextColor3 = Color3.fromRGB(255, 215, 0)
+                lbl.Text = "✨ +" .. tostring(amount) .. " GOLDEN!"
+            elseif variety == "Magical" then
+                lbl.TextColor3 = Color3.fromRGB(255, 80, 240)
+                lbl.Text = "🌈 +" .. tostring(amount) .. " RAINBOW!"
+            else
+                lbl.TextColor3 = Color3.fromRGB(120, 255, 120)
+            end
+            
+            lbl.Parent = bb
+            bb.Parent = clump.PrimaryPart
+            
+            local startOffset = bb.StudsOffset
+            local tweenOffset = TweenService:Create(bb, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                StudsOffset = startOffset + Vector3.new(0, 2.5, 0)
+            })
+            local tweenFade = TweenService:Create(lbl, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                TextTransparency = 1,
+                TextStrokeTransparency = 1
+            })
+            tweenOffset:Play()
+            tweenFade:Play()
+            
+            task.delay(0.75, function()
+                bb:Destroy()
+            end)
+        end
+    end
+end
+
+return GrassClientEffects
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="31">
+          <Properties>
+            <string name="Name">PetClientController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local petsFolder = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Pets")
+local player = Players.LocalPlayer
+
+local PetClientController = {}
+local activePetInstances = {}
+
+function PetClientController:Init(DataController)
+    self.DataController = DataController
+    
+    DataController:OnDataChanged(function(data)
+        self:UpdatePets(data)
+    end)
+    
+    RunService.RenderStepped:Connect(function()
+        self:RenderPets()
+    end)
+end
+
+function PetClientController:UpdatePets(data)
+    if not data then return end
+    local equippedIds = data.EquippedPets or {}
+    
+    -- Clear removed pets
+    for uId, inst in pairs(activePetInstances) do
+        local stillEquipped = false
+        for _, eqId in ipairs(equippedIds) do
+            if eqId == uId then
+                stillEquipped = true
+                break
+            end
+        end
+        if not stillEquipped then
+            inst:Destroy()
+            activePetInstances[uId] = nil
+        end
+    end
+    
+    -- Spawn new pets
+    for _, eqId in ipairs(equippedIds) do
+        if not activePetInstances[eqId] then
+            -- Find pet config
+            local petRecord = nil
+            for _, p in ipairs(data.Pets or {}) do
+                if p.UniqueId == eqId then
+                    petRecord = p
+                    break
+                end
+            end
+            
+            if petRecord then
+                local template = petsFolder:FindFirstChild(petRecord.Id)
+                if template then
+                    local clone = template:Clone()
+                    clone.Name = "FollowerPet_" .. eqId
+                    for _, pt in ipairs(clone:GetDescendants()) do
+                        if pt:IsA("BasePart") then
+                            pt.CanCollide = false
+                            pt.Anchored = true
+                        end
+                    end
+                    clone.Parent = Workspace
+                    activePetInstances[eqId] = clone
+                end
+            end
+        end
+    end
+end
+
+function PetClientController:RenderPets()
+    local char = player.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    
+    local petsList = {}
+    for _, inst in pairs(activePetInstances) do
+        table.insert(petsList, inst)
+    end
+    
+    local count = #petsList
+    if count == 0 then return end
+    
+    local t = os.clock()
+    for i, pet in ipairs(petsList) do
+        local angle = t * 1.5 + (i * (2 * math.pi / count))
+        local radius = 4.2
+        local bob = math.sin(t * 3.5 + i) * 0.35
+        
+        local offset = Vector3.new(math.cos(angle) * radius, 0.8 + bob, math.sin(angle) * radius)
+        local targetPos = hrp.Position + offset
+        
+        if pet.PrimaryPart then
+            local currentPos = pet.PrimaryPart.Position
+            local newPos = currentPos:Lerp(targetPos, 0.2)
+            local lookAt = hrp.Position + Vector3.new(0, 0.5, 0)
+            pet.PrimaryPart.CFrame = CFrame.lookAt(newPos, lookAt)
+        end
+    end
+end
+
+return PetClientController
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="32">
+          <Properties>
+            <string name="Name">ToolController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local SoundManager = require(ReplicatedStorage.Modules.SoundManager)
+local DataController = require(script.Parent:WaitForChild("DataController"))
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local ToolController = {}
+local player = Players.LocalPlayer
+local isHoldingCut = false
+local lastCutTime = 0
+
+function ToolController:Init()
+    player = Players.LocalPlayer or Players:GetPlayers()[1]
+    
+    -- Mouse / touch input
+    UserInputService.InputBegan:Connect(function(input, gpe)
+        if gpe then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            isHoldingCut = true
+            self:TryCut()
+        elseif input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Space then
+            isHoldingCut = true
+            self:TryCut()
+        end
+    end)
+    
+    UserInputService.InputEnded:Connect(function(input, gpe)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            isHoldingCut = false
+        elseif input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Space then
+            isHoldingCut = false
+        end
+    end)
+    
+    -- Continuous auto-cut loop when holding
+    task.spawn(function()
+        while true do
+            task.wait(0.05)
+            if isHoldingCut then
+                self:TryCut()
+            end
+        end
+    end)
+end
+
+function ToolController:TriggerCutManual()
+    self:TryCut()
+end
+
+function ToolController:TryCut()
+    if not player then player = Players.LocalPlayer end
+    local char = player and player.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    
+    local data = DataController:GetData()
+    if not data then return end
+    
+    local toolCfg = GameConfig.Tools[data.EquippedTool or 1]
+    if not toolCfg then return end
+    
+    -- Cooldown check
+    local speedLvl = (data.Upgrades and data.Upgrades.CuttingSpeed) or 0
+    local speedReduction = math.clamp(speedLvl * 0.05, 0, 0.5)
+    local cooldown = toolCfg.Cooldown * (1 - speedReduction)
+    
+    local now = os.clock()
+    if (now - lastCutTime) < cooldown then return end
+    
+    -- Capacity check
+    local maxCap = DataController:GetMaxCapacity()
+    if data.Grass >= maxCap then
+        remotes.ShowNotification:FireClient(player, "Backpack Full! Visit the Selling Station!", Color3.fromRGB(255, 80, 80))
+        return
+    end
+    
+    -- Find closest available grass clump
+    local rangeLvl = (data.Upgrades and data.Upgrades.CuttingRange) or 0
+    local maxRange = toolCfg.Range * (1 + rangeLvl * 0.15)
+    
+    local bestClump = nil
+    local bestDist = maxRange + 1
+    
+    local grassFolder = Workspace:FindFirstChild("Map") and Workspace.Map:FindFirstChild("GrassFields")
+    if not grassFolder then return end
+    
+    for _, zFolder in ipairs(grassFolder:GetChildren()) do
+        for _, clump in ipairs(zFolder:GetChildren()) do
+            if clump:GetAttribute("IsAvailable") == true and clump.PrimaryPart then
+                local dist = (hrp.Position - clump.PrimaryPart.Position).Magnitude
+                if dist <= maxRange and dist < bestDist then
+                    bestDist = dist
+                    bestClump = clump
+                end
+            end
+        end
+    end
+    
+    if not bestClump then return end
+    lastCutTime = now
+    
+    -- Play character animation
+    self:PlayCutAnimation(char, data.EquippedTool or 1)
+    
+    -- Play sound
+    if (data.EquippedTool or 1) <= 3 then
+        SoundManager.Play("CutGrass")
+    else
+        SoundManager.Play("CutHeavy")
+    end
+    
+    -- Fire server
+    local clumpId = bestClump:GetAttribute("ClumpId")
+    if clumpId then
+        remotes.CutGrassRequest:FireServer(clumpId)
+    end
+end
+
+function ToolController:PlayCutAnimation(char, toolId)
+    local toolModel = char:FindFirstChild("EquippedToolModel")
+    if toolModel and toolModel.PrimaryPart then
+        local originalCFrame = toolModel.PrimaryPart.CFrame
+        local tweenInfo = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true)
+        
+        local targetCFrame
+        if toolId <= 3 then
+            targetCFrame = originalCFrame * CFrame.Angles(0, 0, math.rad(-25))
+        else
+            targetCFrame = originalCFrame * CFrame.new(0, -0.2, -0.6)
+        end
+        
+        local tween = TweenService:Create(toolModel.PrimaryPart, tweenInfo, { CFrame = targetCFrame })
+        tween:Play()
+    end
+end
+
+return ToolController
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="33">
+          <Properties>
+            <string name="Name">UIController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local GameConfig = require(ReplicatedStorage.Config.GameConfig)
+local FormatNumber = require(ReplicatedStorage.Modules.FormatNumber)
+local SoundManager = require(ReplicatedStorage.Modules.SoundManager)
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local UIController = {}
+local player = nil
+local pGui = nil
+local activeModal = nil
+local modals = {}
+local refreshFunctions = {}
+local hudElements = {}
+
+-- Styling constants
+local COLOR_BG = Color3.fromRGB(24, 28, 36)
+local COLOR_CARD = Color3.fromRGB(34, 40, 52)
+local COLOR_CARD_LIGHT = Color3.fromRGB(44, 52, 68)
+local COLOR_ACCENT = Color3.fromRGB(80, 215, 90)
+local COLOR_GOLD = Color3.fromRGB(255, 215, 30)
+local COLOR_BLUE = Color3.fromRGB(60, 160, 240)
+local COLOR_PURPLE = Color3.fromRGB(170, 70, 240)
+local COLOR_RED = Color3.fromRGB(240, 70, 70)
+
+local function roundCorner(gui, r)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, r or 10)
+    c.Parent = gui
+    return c
+end
+
+local function addStroke(gui, color, thickness)
+    local s = Instance.new("UIStroke")
+    s.Color = color or Color3.fromRGB(60, 70, 85)
+    s.Thickness = thickness or 1.5
+    s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    s.Parent = gui
+    return s
+end
+
+local function clearCards(scroll)
+    for _, c in ipairs(scroll:GetChildren()) do
+        if not c:IsA("UILayout") and not c:IsA("UIGridStyleLayout") then
+            c:Destroy()
+        end
+    end
+end
+
+function UIController:Init(DataController, ToolController)
+    self.DataController = DataController
+    self.ToolController = ToolController
+    
+    player = Players.LocalPlayer or Players:GetPlayers()[1]
+    if player then
+        pGui = player:WaitForChild("PlayerGui")
+    end
+    
+    if pGui then
+        self:BuildGUI()
+    end
+    
+    DataController:OnDataChanged(function(data)
+        self:UpdateHUD(data)
+        self:RefreshActiveModal(data)
+    end)
+    
+    remotes.ShowNotification.OnClientEvent:Connect(function(text, color)
+        self:ShowToast(text, color)
+    end)
+    
+    remotes.PlayWorldSound.OnClientEvent:Connect(function(sName)
+        SoundManager.Play(sName)
+    end)
+    
+    self:SetupKioskDetection()
+end
+
+function UIController:BuildGUI()
+    if not pGui then return end
+    local old = pGui:FindFirstChild("LawnLegendsGui")
+    if old then old:Destroy() end
+    
+    local sg = Instance.new("ScreenGui")
+    sg.Name = "LawnLegendsGui"
+    sg.ResetOnSpawn = false
+    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    sg.Parent = pGui
+    self.ScreenGui = sg
+    
+    self:BuildTopBar(sg)
+    self:BuildBottomHUD(sg)
+    self:BuildSideMenu(sg)
+    self:BuildModals(sg)
+    self:BuildToastContainer(sg)
+    self:BuildMobileCutButton(sg)
+end
+
+function UIController:BuildTopBar(parent)
+    local topFrame = Instance.new("Frame")
+    topFrame.Name = "TopBar"
+    topFrame.Size = UDim2.new(0, 480, 0, 52)
+    topFrame.Position = UDim2.new(0.5, -240, 0, 14)
+    topFrame.BackgroundColor3 = COLOR_BG
+    topFrame.BorderSizePixel = 0
+    roundCorner(topFrame, 14)
+    addStroke(topFrame, Color3.fromRGB(50, 60, 75), 2)
+    topFrame.Parent = parent
+    
+    local uiLayout = Instance.new("UIListLayout")
+    uiLayout.FillDirection = Enum.FillDirection.Horizontal
+    uiLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    uiLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+    uiLayout.Padding = UDim.new(0, 12)
+    uiLayout.Parent = topFrame
+    
+    -- Coins
+    local coinCard = Instance.new("Frame")
+    coinCard.Size = UDim2.new(0, 140, 0, 38)
+    coinCard.BackgroundColor3 = COLOR_CARD
+    roundCorner(coinCard, 8)
+    coinCard.Parent = topFrame
+    
+    local cIcon = Instance.new("TextLabel")
+    cIcon.Size = UDim2.new(0, 34, 1, 0)
+    cIcon.BackgroundTransparency = 1
+    cIcon.Text = "💰"
+    cIcon.TextSize = 20
+    cIcon.Parent = coinCard
+    
+    local cVal = Instance.new("TextLabel")
+    cVal.Name = "Value"
+    cVal.Size = UDim2.new(1, -38, 1, 0)
+    cVal.Position = UDim2.new(0, 36, 0, 0)
+    cVal.BackgroundTransparency = 1
+    cVal.Text = "0"
+    cVal.TextColor3 = COLOR_GOLD
+    cVal.Font = Enum.Font.FredokaOne
+    cVal.TextScaled = true
+    cVal.TextXAlignment = Enum.TextXAlignment.Left
+    cVal.Parent = coinCard
+    hudElements.Coins = cVal
+    
+    -- Grass
+    local grassCard = Instance.new("Frame")
+    grassCard.Size = UDim2.new(0, 140, 0, 38)
+    grassCard.BackgroundColor3 = COLOR_CARD
+    roundCorner(grassCard, 8)
+    grassCard.Parent = topFrame
+    
+    local gIcon = Instance.new("TextLabel")
+    gIcon.Size = UDim2.new(0, 34, 1, 0)
+    gIcon.BackgroundTransparency = 1
+    gIcon.Text = "🌱"
+    gIcon.TextSize = 20
+    gIcon.Parent = grassCard
+    
+    local gVal = Instance.new("TextLabel")
+    gVal.Name = "Value"
+    gVal.Size = UDim2.new(1, -38, 1, 0)
+    gVal.Position = UDim2.new(0, 36, 0, 0)
+    gVal.BackgroundTransparency = 1
+    gVal.Text = "0"
+    gVal.TextColor3 = COLOR_ACCENT
+    gVal.Font = Enum.Font.FredokaOne
+    gVal.TextScaled = true
+    gVal.TextXAlignment = Enum.TextXAlignment.Left
+    gVal.Parent = grassCard
+    hudElements.Grass = gVal
+    
+    -- Rebirths
+    local rebCard = Instance.new("Frame")
+    rebCard.Size = UDim2.new(0, 140, 0, 38)
+    rebCard.BackgroundColor3 = COLOR_CARD
+    roundCorner(rebCard, 8)
+    rebCard.Parent = topFrame
+    
+    local rIcon = Instance.new("TextLabel")
+    rIcon.Size = UDim2.new(0, 34, 1, 0)
+    rIcon.BackgroundTransparency = 1
+    rIcon.Text = "👑"
+    rIcon.TextSize = 20
+    rIcon.Parent = rebCard
+    
+    local rVal = Instance.new("TextLabel")
+    rVal.Name = "Value"
+    rVal.Size = UDim2.new(1, -38, 1, 0)
+    rVal.Position = UDim2.new(0, 36, 0, 0)
+    rVal.BackgroundTransparency = 1
+    rVal.Text = "Rebirth 0"
+    rVal.TextColor3 = COLOR_PURPLE
+    rVal.Font = Enum.Font.FredokaOne
+    rVal.TextScaled = true
+    rVal.TextXAlignment = Enum.TextXAlignment.Left
+    rVal.Parent = rebCard
+    hudElements.Rebirths = rVal
+end
+
+function UIController:BuildBottomHUD(parent)
+    local botFrame = Instance.new("Frame")
+    botFrame.Name = "BottomHUD"
+    botFrame.Size = UDim2.new(0, 380, 0, 68)
+    botFrame.Position = UDim2.new(0.5, -190, 1, -84)
+    botFrame.BackgroundColor3 = COLOR_BG
+    roundCorner(botFrame, 14)
+    addStroke(botFrame, Color3.fromRGB(50, 60, 75), 2)
+    botFrame.Parent = parent
+    
+    local toolLbl = Instance.new("TextLabel")
+    toolLbl.Name = "ToolName"
+    toolLbl.Size = UDim2.new(1, -20, 0, 20)
+    toolLbl.Position = UDim2.new(0, 10, 0, 6)
+    toolLbl.BackgroundTransparency = 1
+    toolLbl.Text = "Equipped: Basic Scissors"
+    toolLbl.TextColor3 = Color3.fromRGB(200, 210, 230)
+    toolLbl.Font = Enum.Font.GothamBold
+    toolLbl.TextScaled = true
+    toolLbl.Parent = botFrame
+    hudElements.ToolLabel = toolLbl
+    
+    local barBg = Instance.new("Frame")
+    barBg.Name = "BarBg"
+    barBg.Size = UDim2.new(1, -20, 0, 26)
+    barBg.Position = UDim2.new(0, 10, 0, 32)
+    barBg.BackgroundColor3 = COLOR_CARD
+    roundCorner(barBg, 6)
+    barBg.Parent = botFrame
+    
+    local barFill = Instance.new("Frame")
+    barFill.Name = "Fill"
+    barFill.Size = UDim2.new(0, 0, 1, 0)
+    barFill.BackgroundColor3 = COLOR_ACCENT
+    roundCorner(barFill, 6)
+    barFill.Parent = barBg
+    hudElements.CapacityFill = barFill
+    
+    local capText = Instance.new("TextLabel")
+    capText.Name = "CapText"
+    capText.Size = UDim2.new(1, 0, 1, 0)
+    capText.BackgroundTransparency = 1
+    capText.Text = "🎒 0 / 25 Grass"
+    capText.TextColor3 = Color3.fromRGB(255, 255, 255)
+    capText.Font = Enum.Font.FredokaOne
+    capText.TextScaled = true
+    capText.TextStrokeTransparency = 0.2
+    capText.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    capText.Parent = barBg
+    hudElements.CapacityText = capText
+end
+
+function UIController:BuildMobileCutButton(parent)
+    local btn = Instance.new("TextButton")
+    btn.Name = "MobileCutBtn"
+    btn.Size = UDim2.new(0, 80, 0, 80)
+    btn.Position = UDim2.new(1, -95, 1, -170)
+    btn.BackgroundColor3 = COLOR_ACCENT
+    roundCorner(btn, 40)
+    addStroke(btn, Color3.fromRGB(255, 255, 255), 3)
+    
+    btn.Text = "✂️\nCUT"
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.FredokaOne
+    btn.TextScaled = true
+    btn.Parent = parent
+    
+    btn.MouseButton1Down:Connect(function()
+        self.ToolController:TriggerCutManual()
+    end)
+end
+
+function UIController:BuildSideMenu(parent)
+    local sideFrame = Instance.new("Frame")
+    sideFrame.Name = "SideMenu"
+    sideFrame.Size = UDim2.new(0, 60, 0, 360)
+    sideFrame.Position = UDim2.new(0, 14, 0.5, -180)
+    sideFrame.BackgroundTransparency = 1
+    sideFrame.Parent = parent
+    
+    local layout = Instance.new("UIListLayout")
+    layout.FillDirection = Enum.FillDirection.Vertical
+    layout.Padding = UDim.new(0, 8)
+    layout.Parent = sideFrame
+    
+    local buttons = {
+        { Id = "Shop", Icon = "🛒", Color = COLOR_BLUE, Tip = "Shop" },
+        { Id = "Upgrades", Icon = "⚡", Color = COLOR_ACCENT, Tip = "Upgrades" },
+        { Id = "Quests", Icon = "📋", Color = COLOR_GOLD, Tip = "Quests" },
+        { Id = "Pets", Icon = "🐾", Color = Color3.fromRGB(255, 150, 40), Tip = "Pets" },
+        { Id = "Daily", Icon = "🎁", Color = COLOR_PURPLE, Tip = "Daily Rewards" },
+        { Id = "Rebirth", Icon = "🔮", Color = Color3.fromRGB(230, 80, 220), Tip = "Rebirth" },
+        { Id = "Teleport", Icon = "🗺️", Color = Color3.fromRGB(50, 220, 220), Tip = "Teleport" }
+    }
+    
+    for _, btnData in ipairs(buttons) do
+        local b = Instance.new("TextButton")
+        b.Name = btnData.Id .. "Btn"
+        b.Size = UDim2.new(0, 52, 0, 44)
+        b.BackgroundColor3 = COLOR_BG
+        roundCorner(b, 10)
+        addStroke(b, btnData.Color, 2)
+        
+        b.Text = btnData.Icon
+        b.TextSize = 22
+        b.TextColor3 = btnData.Color
+        b.Parent = sideFrame
+        
+        b.MouseButton1Click:Connect(function()
+            SoundManager.Play("ButtonClick")
+            self:ToggleModal(btnData.Id)
+        end)
+    end
+end
+
+function UIController:BuildModals(parent)
+    local modalContainer = Instance.new("Frame")
+    modalContainer.Name = "ModalContainer"
+    modalContainer.Size = UDim2.new(1, 0, 1, 0)
+    modalContainer.BackgroundTransparency = 1
+    modalContainer.Parent = parent
+    self.ModalContainer = modalContainer
+    
+    self:CreateShopModal(modalContainer)
+    self:CreateUpgradeModal(modalContainer)
+    self:CreateQuestModal(modalContainer)
+    self:CreatePetModal(modalContainer)
+    self:CreateDailyModal(modalContainer)
+    self:CreateRebirthModal(modalContainer)
+    self:CreateTeleportModal(modalContainer)
+end
+
+local function makeBaseModal(parent, titleText, sizeX, sizeY)
+    local f = Instance.new("Frame")
+    f.Size = UDim2.new(0, sizeX or 560, 0, sizeY or 440)
+    f.Position = UDim2.new(0.5, -(sizeX or 560)/2, 0.5, -(sizeY or 440)/2)
+    f.BackgroundColor3 = COLOR_BG
+    f.Visible = false
+    roundCorner(f, 16)
+    addStroke(f, Color3.fromRGB(70, 85, 110), 2.5)
+    f.Parent = parent
+    
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, -60, 0, 42)
+    title.Position = UDim2.new(0, 18, 0, 8)
+    title.BackgroundTransparency = 1
+    title.Text = titleText
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.Font = Enum.Font.FredokaOne
+    title.TextScaled = true
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Parent = f
+    
+    local closeBtn = Instance.new("TextButton")
+    closeBtn.Size = UDim2.new(0, 32, 0, 32)
+    closeBtn.Position = UDim2.new(1, -44, 0, 12)
+    closeBtn.BackgroundColor3 = COLOR_RED
+    roundCorner(closeBtn, 8)
+    closeBtn.Text = "✕"
+    closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeBtn.Font = Enum.Font.FredokaOne
+    closeBtn.TextSize = 18
+    closeBtn.Parent = f
+    
+    return f, closeBtn
+end
+
+function UIController:CreateShopModal(parent)
+    local m, close = makeBaseModal(parent, "🛒 EQUIPMENT SHOP", 620, 480)
+    modals.Shop = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local tabTools = Instance.new("TextButton")
+    tabTools.Size = UDim2.new(0, 140, 0, 34)
+    tabTools.Position = UDim2.new(0, 20, 0, 52)
+    tabTools.BackgroundColor3 = COLOR_BLUE
+    roundCorner(tabTools, 6)
+    tabTools.Text = "🛠️ TOOLS"
+    tabTools.TextColor3 = Color3.fromRGB(255, 255, 255)
+    tabTools.Font = Enum.Font.FredokaOne
+    tabTools.TextSize = 16
+    tabTools.Parent = m
+    
+    local tabBags = Instance.new("TextButton")
+    tabBags.Size = UDim2.new(0, 140, 0, 34)
+    tabBags.Position = UDim2.new(0, 170, 0, 52)
+    tabBags.BackgroundColor3 = COLOR_CARD
+    roundCorner(tabBags, 6)
+    tabBags.Text = "🎒 BACKPACKS"
+    tabBags.TextColor3 = Color3.fromRGB(200, 200, 200)
+    tabBags.Font = Enum.Font.FredokaOne
+    tabBags.TextSize = 16
+    tabBags.Parent = m
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 1, -104)
+    scroll.Position = UDim2.new(0, 20, 0, 94)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 680)
+    scroll.Parent = m
+    
+    local uiGrid = Instance.new("UIGridLayout")
+    uiGrid.CellSize = UDim2.new(0, 175, 0, 160)
+    uiGrid.CellPadding = UDim2.new(0, 14, 0, 14)
+    uiGrid.Parent = scroll
+    
+    local currentTab = "Tools"
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        if currentTab == "Tools" then
+            for id = 1, #GameConfig.Tools do
+                local cfg = GameConfig.Tools[id]
+                local isOwned = (data.OwnedTools and data.OwnedTools[tostring(id)]) == true
+                local isEquipped = (data.EquippedTool == id)
+                
+                local card = Instance.new("Frame")
+                card.BackgroundColor3 = COLOR_CARD
+                roundCorner(card, 10)
+                addStroke(card, isEquipped and COLOR_ACCENT or (isOwned and COLOR_BLUE or Color3.fromRGB(60, 70, 85)), isEquipped and 2 or 1)
+                
+                local name = Instance.new("TextLabel")
+                name.Size = UDim2.new(1, -10, 0, 26)
+                name.Position = UDim2.new(0, 5, 0, 6)
+                name.BackgroundTransparency = 1
+                name.Text = cfg.Name
+                name.TextColor3 = Color3.fromRGB(255, 255, 255)
+                name.Font = Enum.Font.FredokaOne
+                name.TextScaled = true
+                name.Parent = card
+                
+                local stats = Instance.new("TextLabel")
+                stats.Size = UDim2.new(1, -10, 0, 48)
+                stats.Position = UDim2.new(0, 5, 0, 36)
+                stats.BackgroundTransparency = 1
+                stats.Text = "Power: " .. tostring(cfg.Power) .. "\nCooldown: " .. tostring(cfg.Cooldown) .. "s\nRange: " .. tostring(cfg.Range)
+                stats.TextColor3 = Color3.fromRGB(180, 200, 220)
+                stats.Font = Enum.Font.GothamMedium
+                stats.TextSize = 13
+                stats.Parent = card
+                
+                local actBtn = Instance.new("TextButton")
+                actBtn.Size = UDim2.new(1, -16, 0, 34)
+                actBtn.Position = UDim2.new(0, 8, 1, -42)
+                roundCorner(actBtn, 6)
+                actBtn.Font = Enum.Font.FredokaOne
+                actBtn.TextScaled = true
+                
+                if isEquipped then
+                    actBtn.BackgroundColor3 = Color3.fromRGB(60, 70, 80)
+                    actBtn.Text = "EQUIPPED"
+                    actBtn.TextColor3 = COLOR_ACCENT
+                elseif isOwned then
+                    actBtn.BackgroundColor3 = COLOR_BLUE
+                    actBtn.Text = "EQUIP"
+                    actBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    actBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.EquipToolRequest:FireServer(id)
+                    end)
+                else
+                    actBtn.BackgroundColor3 = COLOR_GOLD
+                    actBtn.Text = "BUY " .. FormatNumber.Format(cfg.Cost)
+                    actBtn.TextColor3 = Color3.fromRGB(20, 20, 20)
+                    actBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.BuyToolRequest:FireServer(id)
+                    end)
+                end
+                actBtn.Parent = card
+                card.Parent = scroll
+            end
+        else
+            for id = 1, #GameConfig.Backpacks do
+                local cfg = GameConfig.Backpacks[id]
+                local isOwned = (data.OwnedBackpacks and data.OwnedBackpacks[tostring(id)]) == true
+                local isEquipped = (data.EquippedBackpack == id)
+                
+                local card = Instance.new("Frame")
+                card.BackgroundColor3 = COLOR_CARD
+                roundCorner(card, 10)
+                addStroke(card, isEquipped and COLOR_ACCENT or (isOwned and COLOR_BLUE or Color3.fromRGB(60, 70, 85)), isEquipped and 2 or 1)
+                
+                local name = Instance.new("TextLabel")
+                name.Size = UDim2.new(1, -10, 0, 26)
+                name.Position = UDim2.new(0, 5, 0, 6)
+                name.BackgroundTransparency = 1
+                name.Text = cfg.Name
+                name.TextColor3 = Color3.fromRGB(255, 255, 255)
+                name.Font = Enum.Font.FredokaOne
+                name.TextScaled = true
+                name.Parent = card
+                
+                local stats = Instance.new("TextLabel")
+                stats.Size = UDim2.new(1, -10, 0, 48)
+                stats.Position = UDim2.new(0, 5, 0, 36)
+                stats.BackgroundTransparency = 1
+                stats.Text = "Capacity: " .. FormatNumber.Format(cfg.Capacity) .. "\nGrass Storage"
+                stats.TextColor3 = Color3.fromRGB(180, 200, 220)
+                stats.Font = Enum.Font.GothamMedium
+                stats.TextSize = 14
+                stats.Parent = card
+                
+                local actBtn = Instance.new("TextButton")
+                actBtn.Size = UDim2.new(1, -16, 0, 34)
+                actBtn.Position = UDim2.new(0, 8, 1, -42)
+                roundCorner(actBtn, 6)
+                actBtn.Font = Enum.Font.FredokaOne
+                actBtn.TextScaled = true
+                
+                if isEquipped then
+                    actBtn.BackgroundColor3 = Color3.fromRGB(60, 70, 80)
+                    actBtn.Text = "EQUIPPED"
+                    actBtn.TextColor3 = COLOR_ACCENT
+                elseif isOwned then
+                    actBtn.BackgroundColor3 = COLOR_BLUE
+                    actBtn.Text = "EQUIP"
+                    actBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    actBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.EquipBackpackRequest:FireServer(id)
+                    end)
+                else
+                    actBtn.BackgroundColor3 = COLOR_GOLD
+                    actBtn.Text = "BUY " .. FormatNumber.Format(cfg.Cost)
+                    actBtn.TextColor3 = Color3.fromRGB(20, 20, 20)
+                    actBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.BuyBackpackRequest:FireServer(id)
+                    end)
+                end
+                actBtn.Parent = card
+                card.Parent = scroll
+            end
+        end
+    end
+    
+    tabTools.MouseButton1Click:Connect(function()
+        currentTab = "Tools"
+        tabTools.BackgroundColor3 = COLOR_BLUE
+        tabBags.BackgroundColor3 = COLOR_CARD
+        populate()
+    end)
+    tabBags.MouseButton1Click:Connect(function()
+        currentTab = "Backpacks"
+        tabBags.BackgroundColor3 = COLOR_BLUE
+        tabTools.BackgroundColor3 = COLOR_CARD
+        populate()
+    end)
+    
+    refreshFunctions.Shop = populate
+end
+
+function UIController:CreateUpgradeModal(parent)
+    local m, close = makeBaseModal(parent, "⚡ CHARACTER UPGRADES", 580, 460)
+    modals.Upgrades = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 1, -70)
+    scroll.Position = UDim2.new(0, 20, 0, 56)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 480)
+    scroll.Parent = m
+    
+    local list = Instance.new("UIListLayout")
+    list.Padding = UDim.new(0, 10)
+    list.Parent = scroll
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        for upKey, upCfg in pairs(GameConfig.Upgrades) do
+            local currentLvl = (data.Upgrades and data.Upgrades[upKey]) or 0
+            local isMax = currentLvl >= upCfg.MaxLevel
+            local cost = math.floor(upCfg.BaseCost * (upCfg.CostMultiplier ^ currentLvl))
+            
+            local row = Instance.new("Frame")
+            row.Size = UDim2.new(1, -10, 0, 80)
+            row.BackgroundColor3 = COLOR_CARD
+            roundCorner(row, 10)
+            addStroke(row, Color3.fromRGB(60, 70, 85), 1.5)
+            
+            local name = Instance.new("TextLabel")
+            name.Size = UDim2.new(0.5, 0, 0, 28)
+            name.Position = UDim2.new(0, 14, 0, 10)
+            name.BackgroundTransparency = 1
+            name.Text = upCfg.Name .. " (Lv. " .. tostring(currentLvl) .. "/" .. tostring(upCfg.MaxLevel) .. ")"
+            name.TextColor3 = Color3.fromRGB(255, 255, 255)
+            name.Font = Enum.Font.FredokaOne
+            name.TextScaled = true
+            name.TextXAlignment = Enum.TextXAlignment.Left
+            name.Parent = row
+            
+            local desc = Instance.new("TextLabel")
+            desc.Size = UDim2.new(0.55, 0, 0, 24)
+            desc.Position = UDim2.new(0, 14, 0, 42)
+            desc.BackgroundTransparency = 1
+            desc.Text = "+" .. tostring(upCfg.Increment) .. upCfg.Unit .. " per level"
+            desc.TextColor3 = COLOR_ACCENT
+            desc.Font = Enum.Font.GothamMedium
+            desc.TextSize = 14
+            desc.TextXAlignment = Enum.TextXAlignment.Left
+            desc.Parent = row
+            
+            local buyBtn = Instance.new("TextButton")
+            buyBtn.Size = UDim2.new(0, 140, 0, 44)
+            buyBtn.Position = UDim2.new(1, -154, 0.5, -22)
+            roundCorner(buyBtn, 8)
+            buyBtn.Font = Enum.Font.FredokaOne
+            buyBtn.TextScaled = true
+            
+            if isMax then
+                buyBtn.BackgroundColor3 = Color3.fromRGB(60, 70, 80)
+                buyBtn.Text = "MAX LEVEL"
+                buyBtn.TextColor3 = Color3.fromRGB(180, 180, 180)
+            else
+                buyBtn.BackgroundColor3 = (data.Coins >= cost) and COLOR_ACCENT or Color3.fromRGB(80, 80, 90)
+                buyBtn.Text = "UPGRADE\n" .. FormatNumber.Format(cost) .. " Coins"
+                buyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                buyBtn.MouseButton1Click:Connect(function()
+                    SoundManager.Play("ButtonClick")
+                    remotes.BuyUpgradeRequest:FireServer(upKey)
+                end)
+            end
+            buyBtn.Parent = row
+            row.Parent = scroll
+        end
+    end
+    
+    refreshFunctions.Upgrades = populate
+end
+
+function UIController:CreateQuestModal(parent)
+    local m, close = makeBaseModal(parent, "📋 DAILY QUESTS & CONTRACTS", 580, 460)
+    modals.Quests = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 1, -70)
+    scroll.Position = UDim2.new(0, 20, 0, 56)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 560)
+    scroll.Parent = m
+    
+    local list = Instance.new("UIListLayout")
+    list.Padding = UDim.new(0, 10)
+    list.Parent = scroll
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        for qId = 1, #GameConfig.Quests do
+            local qCfg = GameConfig.Quests[qId]
+            local sId = tostring(qId)
+            local qState = data.Quests and data.Quests[sId] or { Progress = 0, Completed = false, Claimed = false }
+            
+            local row = Instance.new("Frame")
+            row.Size = UDim2.new(1, -10, 0, 76)
+            row.BackgroundColor3 = COLOR_CARD
+            roundCorner(row, 10)
+            addStroke(row, qState.Completed and COLOR_GOLD or Color3.fromRGB(60, 70, 85), 1.5)
+            
+            local title = Instance.new("TextLabel")
+            title.Size = UDim2.new(0.6, 0, 0, 24)
+            title.Position = UDim2.new(0, 14, 0, 8)
+            title.BackgroundTransparency = 1
+            title.Text = qCfg.Title .. " - " .. qCfg.Description
+            title.TextColor3 = Color3.fromRGB(255, 255, 255)
+            title.Font = Enum.Font.FredokaOne
+            title.TextScaled = true
+            title.TextXAlignment = Enum.TextXAlignment.Left
+            title.Parent = row
+            
+            local prog = Instance.new("TextLabel")
+            prog.Size = UDim2.new(0.6, 0, 0, 20)
+            prog.Position = UDim2.new(0, 14, 0, 36)
+            prog.BackgroundTransparency = 1
+            prog.Text = "Progress: " .. tostring(math.min(qState.Progress or 0, qCfg.Target)) .. " / " .. tostring(qCfg.Target) .. " • Reward: " .. tostring(qCfg.RewardCoins) .. " Coins"
+            prog.TextColor3 = COLOR_GOLD
+            prog.Font = Enum.Font.GothamBold
+            prog.TextSize = 13
+            prog.TextXAlignment = Enum.TextXAlignment.Left
+            prog.Parent = row
+            
+            local claimBtn = Instance.new("TextButton")
+            claimBtn.Size = UDim2.new(0, 130, 0, 42)
+            claimBtn.Position = UDim2.new(1, -144, 0.5, -21)
+            roundCorner(claimBtn, 8)
+            claimBtn.Font = Enum.Font.FredokaOne
+            claimBtn.TextScaled = true
+            
+            if qState.Claimed then
+                claimBtn.BackgroundColor3 = Color3.fromRGB(50, 60, 70)
+                claimBtn.Text = "CLAIMED ✓"
+                claimBtn.TextColor3 = Color3.fromRGB(150, 150, 150)
+            elseif qState.Completed then
+                claimBtn.BackgroundColor3 = COLOR_ACCENT
+                claimBtn.Text = "CLAIM REWARD"
+                claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                claimBtn.MouseButton1Click:Connect(function()
+                    SoundManager.Play("ButtonClick")
+                    remotes.ClaimQuestRequest:FireServer(qId)
+                end)
+            else
+                claimBtn.BackgroundColor3 = Color3.fromRGB(60, 65, 75)
+                claimBtn.Text = "IN PROGRESS"
+                claimBtn.TextColor3 = Color3.fromRGB(180, 180, 180)
+            end
+            claimBtn.Parent = row
+            row.Parent = scroll
+        end
+    end
+    refreshFunctions.Quests = populate
+end
+
+function UIController:CreatePetModal(parent)
+    local m, close = makeBaseModal(parent, "🐾 PET COLLECTION & EGGS", 600, 460)
+    modals.Pets = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local hatchFrame = Instance.new("Frame")
+    hatchFrame.Size = UDim2.new(1, -40, 0, 70)
+    hatchFrame.Position = UDim2.new(0, 20, 0, 52)
+    hatchFrame.BackgroundColor3 = COLOR_CARD
+    roundCorner(hatchFrame, 10)
+    addStroke(hatchFrame, COLOR_GOLD, 2)
+    hatchFrame.Parent = m
+    
+    local hTitle = Instance.new("TextLabel")
+    hTitle.Size = UDim2.new(0.65, 0, 0, 30)
+    hTitle.Position = UDim2.new(0, 14, 0, 8)
+    hTitle.BackgroundTransparency = 1
+    hTitle.Text = "🥚 Starter Pet Egg"
+    hTitle.TextColor3 = COLOR_GOLD
+    hTitle.Font = Enum.Font.FredokaOne
+    hTitle.TextScaled = true
+    hTitle.TextXAlignment = Enum.TextXAlignment.Left
+    hTitle.Parent = hatchFrame
+    
+    local hOdds = Instance.new("TextLabel")
+    hOdds.Size = UDim2.new(0.65, 0, 0, 22)
+    hOdds.Position = UDim2.new(0, 14, 0, 38)
+    hOdds.BackgroundTransparency = 1
+    hOdds.Text = "Rabbit (50%) • Cat (30%) • Bee (14%) • Dragon (5%) • Deer (1%)"
+    hOdds.TextColor3 = Color3.fromRGB(180, 190, 205)
+    hOdds.Font = Enum.Font.GothamMedium
+    hOdds.TextSize = 12
+    hOdds.TextXAlignment = Enum.TextXAlignment.Left
+    hOdds.Parent = hatchFrame
+    
+    local hatchBtn = Instance.new("TextButton")
+    hatchBtn.Size = UDim2.new(0, 140, 0, 46)
+    hatchBtn.Position = UDim2.new(1, -154, 0.5, -23)
+    hatchBtn.BackgroundColor3 = COLOR_GOLD
+    roundCorner(hatchBtn, 8)
+    hatchBtn.Text = "HATCH\n1,000 Coins"
+    hatchBtn.TextColor3 = Color3.fromRGB(20, 20, 20)
+    hatchBtn.Font = Enum.Font.FredokaOne
+    hatchBtn.TextScaled = true
+    hatchBtn.Parent = hatchFrame
+    hatchBtn.MouseButton1Click:Connect(function()
+        SoundManager.Play("ButtonClick")
+        remotes.HatchEggRequest:FireServer()
+    end)
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 1, -145)
+    scroll.Position = UDim2.new(0, 20, 0, 132)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 400)
+    scroll.Parent = m
+    
+    local grid = Instance.new("UIGridLayout")
+    grid.CellSize = UDim2.new(0, 168, 0, 140)
+    grid.CellPadding = UDim2.new(0, 14, 0, 14)
+    grid.Parent = scroll
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        local pets = data.Pets or {}
+        local equipped = data.EquippedPets or {}
+        
+        if #pets == 0 then
+            local empty = Instance.new("TextLabel")
+            empty.Size = UDim2.new(1, 0, 0, 60)
+            empty.BackgroundTransparency = 1
+            empty.Text = "No pets owned yet! Hatch your first egg above."
+            empty.TextColor3 = Color3.fromRGB(160, 170, 185)
+            empty.Font = Enum.Font.FredokaOne
+            empty.TextSize = 16
+            empty.Parent = scroll
+            return
+        end
+        
+        for _, pet in ipairs(pets) do
+            local cfg = GameConfig.Pets[pet.Id]
+            if cfg then
+                local isEq = false
+                for _, eqId in ipairs(equipped) do
+                    if eqId == pet.UniqueId then
+                        isEq = true
+                        break
+                    end
+                end
+                
+                local card = Instance.new("Frame")
+                card.BackgroundColor3 = COLOR_CARD
+                roundCorner(card, 10)
+                addStroke(card, isEq and COLOR_ACCENT or Color3.fromRGB(60, 70, 85), isEq and 2 or 1)
+                
+                local name = Instance.new("TextLabel")
+                name.Size = UDim2.new(1, -10, 0, 24)
+                name.Position = UDim2.new(0, 5, 0, 6)
+                name.BackgroundTransparency = 1
+                name.Text = cfg.Name
+                name.TextColor3 = Color3.fromRGB(255, 255, 255)
+                name.Font = Enum.Font.FredokaOne
+                name.TextScaled = true
+                name.Parent = card
+                
+                local bonus = Instance.new("TextLabel")
+                bonus.Size = UDim2.new(1, -10, 0, 38)
+                bonus.Position = UDim2.new(0, 5, 0, 32)
+                bonus.BackgroundTransparency = 1
+                bonus.Text = "+" .. tostring(math.floor(cfg.CoinBonus * 100)) .. "% Coins\n+" .. tostring(math.floor(cfg.SpeedBonus * 100)) .. "% Speed"
+                bonus.TextColor3 = COLOR_ACCENT
+                bonus.Font = Enum.Font.GothamBold
+                bonus.TextSize = 13
+                bonus.Parent = card
+                
+                local eqBtn = Instance.new("TextButton")
+                eqBtn.Size = UDim2.new(1, -16, 0, 32)
+                eqBtn.Position = UDim2.new(0, 8, 1, -40)
+                roundCorner(eqBtn, 6)
+                eqBtn.Font = Enum.Font.FredokaOne
+                eqBtn.TextScaled = true
+                
+                if isEq then
+                    eqBtn.BackgroundColor3 = COLOR_RED
+                    eqBtn.Text = "UNEQUIP"
+                    eqBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    eqBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.UnequipPetRequest:FireServer(pet.UniqueId)
+                    end)
+                else
+                    eqBtn.BackgroundColor3 = COLOR_BLUE
+                    eqBtn.Text = "EQUIP"
+                    eqBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+                    eqBtn.MouseButton1Click:Connect(function()
+                        SoundManager.Play("ButtonClick")
+                        remotes.EquipPetRequest:FireServer(pet.UniqueId)
+                    end)
+                end
+                eqBtn.Parent = card
+                card.Parent = scroll
+            end
+        end
+    end
+    refreshFunctions.Pets = populate
+end
+
+function UIController:CreateDailyModal(parent)
+    local m, close = makeBaseModal(parent, "🎁 7-DAY LOGIN REWARDS", 580, 420)
+    modals.Daily = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 0, 240)
+    scroll.Position = UDim2.new(0, 20, 0, 60)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 720, 0, 0)
+    scroll.Parent = m
+    
+    local list = Instance.new("UIListLayout")
+    list.FillDirection = Enum.FillDirection.Horizontal
+    list.Padding = UDim.new(0, 10)
+    list.Parent = scroll
+    
+    local claimBtn = Instance.new("TextButton")
+    claimBtn.Size = UDim2.new(0, 240, 0, 50)
+    claimBtn.Position = UDim2.new(0.5, -120, 1, -70)
+    claimBtn.BackgroundColor3 = COLOR_ACCENT
+    roundCorner(claimBtn, 10)
+    claimBtn.Text = "CLAIM REWARD"
+    claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    claimBtn.Font = Enum.Font.FredokaOne
+    claimBtn.TextScaled = true
+    claimBtn.Parent = m
+    claimBtn.MouseButton1Click:Connect(function()
+        SoundManager.Play("ButtonClick")
+        remotes.ClaimDailyRewardRequest:FireServer()
+    end)
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        local streak = (data.DailyRewards and data.DailyRewards.Streak) or 0
+        
+        for day = 1, 7 do
+            local rCfg = GameConfig.DailyRewards[day]
+            local card = Instance.new("Frame")
+            card.Size = UDim2.new(0, 92, 0, 200)
+            card.BackgroundColor3 = COLOR_CARD
+            roundCorner(card, 8)
+            addStroke(card, (day == streak + 1) and COLOR_GOLD or Color3.fromRGB(60, 70, 85), (day == streak + 1) and 2 or 1)
+            
+            local dLbl = Instance.new("TextLabel")
+            dLbl.Size = UDim2.new(1, 0, 0, 28)
+            dLbl.BackgroundTransparency = 1
+            dLbl.Text = "DAY " .. tostring(day)
+            dLbl.TextColor3 = (day == streak + 1) and COLOR_GOLD or Color3.fromRGB(255, 255, 255)
+            dLbl.Font = Enum.Font.FredokaOne
+            dLbl.TextScaled = true
+            dLbl.Parent = card
+            
+            local icon = Instance.new("TextLabel")
+            icon.Size = UDim2.new(1, 0, 0, 60)
+            icon.Position = UDim2.new(0, 0, 0, 35)
+            icon.BackgroundTransparency = 1
+            icon.Text = (day == 7) and "🐰" or "💰"
+            icon.TextSize = 36
+            icon.Parent = card
+            
+            local rew = Instance.new("TextLabel")
+            rew.Size = UDim2.new(1, -6, 0, 48)
+            rew.Position = UDim2.new(0, 3, 0, 100)
+            rew.BackgroundTransparency = 1
+            rew.Text = (day == 7) and ("+" .. FormatNumber.Format(rCfg.Coins) .. "\n+Pet!") or ("+" .. FormatNumber.Format(rCfg.Coins))
+            rew.TextColor3 = COLOR_ACCENT
+            rew.Font = Enum.Font.FredokaOne
+            rew.TextScaled = true
+            rew.Parent = card
+            
+            card.Parent = scroll
+        end
+    end
+    refreshFunctions.Daily = populate
+end
+
+function UIController:CreateRebirthModal(parent)
+    local m, close = makeBaseModal(parent, "🔮 REBIRTH SHRINE", 540, 420)
+    modals.Rebirth = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local desc = Instance.new("TextLabel")
+    desc.Size = UDim2.new(1, -40, 0, 60)
+    desc.Position = UDim2.new(0, 20, 0, 56)
+    desc.BackgroundTransparency = 1
+    desc.Text = "Sacrifice your coins and tools to achieve eternal prestige!\nEach Rebirth grants a permanent +100% Coin Multiplier."
+    desc.TextColor3 = Color3.fromRGB(220, 210, 240)
+    desc.Font = Enum.Font.FredokaOne
+    desc.TextScaled = true
+    desc.Parent = m
+    
+    local infoCard = Instance.new("Frame")
+    infoCard.Size = UDim2.new(1, -40, 0, 150)
+    infoCard.Position = UDim2.new(0, 20, 0, 126)
+    infoCard.BackgroundColor3 = COLOR_CARD
+    roundCorner(infoCard, 10)
+    addStroke(infoCard, COLOR_PURPLE, 2)
+    infoCard.Parent = m
+    
+    local statLbl = Instance.new("TextLabel")
+    statLbl.Name = "Stats"
+    statLbl.Size = UDim2.new(1, -20, 1, -20)
+    statLbl.Position = UDim2.new(0, 10, 0, 10)
+    statLbl.BackgroundTransparency = 1
+    statLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    statLbl.Font = Enum.Font.FredokaOne
+    statLbl.TextScaled = true
+    statLbl.Parent = infoCard
+    
+    local rebBtn = Instance.new("TextButton")
+    rebBtn.Size = UDim2.new(0, 260, 0, 52)
+    rebBtn.Position = UDim2.new(0.5, -130, 1, -72)
+    rebBtn.BackgroundColor3 = COLOR_PURPLE
+    roundCorner(rebBtn, 10)
+    rebBtn.Text = "REBIRTH NOW"
+    rebBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    rebBtn.Font = Enum.Font.FredokaOne
+    rebBtn.TextScaled = true
+    rebBtn.Parent = m
+    rebBtn.MouseButton1Click:Connect(function()
+        SoundManager.Play("ButtonClick")
+        remotes.RebirthRequest:FireServer()
+    end)
+    
+    local function populate()
+        local data = self.DataController:GetData()
+        if not data then return end
+        local r = data.Rebirths or 0
+        local cost = math.floor(GameConfig.Rebirth.BaseCost * (GameConfig.Rebirth.CostMultiplier ^ r))
+        
+        statLbl.Text = string.format("Current Rebirth: %d\nCurrent Coin Multiplier: %dx\n\nNext Rebirth Cost: %s Coins\nNext Multiplier: %dx", r, 1 + r, FormatNumber.Format(cost), 2 + r)
+        
+        if data.Coins >= cost then
+            rebBtn.BackgroundColor3 = COLOR_PURPLE
+            rebBtn.Text = "REBIRTH NOW"
+        else
+            rebBtn.BackgroundColor3 = Color3.fromRGB(70, 60, 80)
+            rebBtn.Text = "NEED " .. FormatNumber.Format(cost) .. " COINS"
+        end
+    end
+    refreshFunctions.Rebirth = populate
+end
+
+function UIController:CreateTeleportModal(parent)
+    local m, close = makeBaseModal(parent, "🗺️ FAST TRAVEL / TELEPORT", 560, 420)
+    modals.Teleport = m
+    close.MouseButton1Click:Connect(function() self:CloseModal() end)
+    
+    local scroll = Instance.new("ScrollingFrame")
+    scroll.Size = UDim2.new(1, -40, 1, -70)
+    scroll.Position = UDim2.new(0, 20, 0, 56)
+    scroll.BackgroundTransparency = 1
+    scroll.ScrollBarThickness = 6
+    scroll.CanvasSize = UDim2.new(0, 0, 0, 460)
+    scroll.Parent = m
+    
+    local list = Instance.new("UIListLayout")
+    list.Padding = UDim.new(0, 8)
+    list.Parent = scroll
+    
+    local function populate()
+        clearCards(scroll)
+        local data = self.DataController:GetData()
+        if not data then return end
+        
+        local hubBtn = Instance.new("TextButton")
+        hubBtn.Size = UDim2.new(1, -10, 0, 52)
+        hubBtn.BackgroundColor3 = COLOR_CARD
+        roundCorner(hubBtn, 8)
+        addStroke(hubBtn, Color3.fromRGB(60, 70, 85), 1.5)
+        hubBtn.Text = "🏠 CENTRAL HUB PLAZA"
+        hubBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        hubBtn.Font = Enum.Font.FredokaOne
+        hubBtn.TextSize = 16
+        hubBtn.Parent = scroll
+        hubBtn.MouseButton1Click:Connect(function()
+            SoundManager.Play("ButtonClick")
+            local char = player.Character
+            if char and char:FindFirstChild("HumanoidRootPart") then
+                char.HumanoidRootPart.CFrame = CFrame.new(0, 4, -28)
+            end
+            self:CloseModal()
+        end)
+        
+        for zId = 1, #GameConfig.Zones do
+            local zCfg = GameConfig.Zones[zId]
+            local isUnlocked = (data.UnlockedZones and (data.UnlockedZones[tostring(zId)] or data.UnlockedZones[zId])) == true
+            
+            local btn = Instance.new("TextButton")
+            btn.Size = UDim2.new(1, -10, 0, 52)
+            btn.BackgroundColor3 = isUnlocked and COLOR_CARD or Color3.fromRGB(30, 32, 40)
+            roundCorner(btn, 8)
+            addStroke(btn, isUnlocked and zCfg.ThemeColor or Color3.fromRGB(50, 55, 65), 1.5)
+            
+            btn.Text = isUnlocked and (zCfg.Name .. " (Teleport)") or (zCfg.Name .. " 🔒 (Locked - " .. tostring(zCfg.Cost) .. "c)")
+            btn.TextColor3 = isUnlocked and zCfg.ThemeColor or Color3.fromRGB(150, 150, 150)
+            btn.Font = Enum.Font.FredokaOne
+            btn.TextSize = 16
+            btn.Parent = scroll
+            
+            btn.MouseButton1Click:Connect(function()
+                SoundManager.Play("ButtonClick")
+                if isUnlocked then
+                    local char = player.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") then
+                        char.HumanoidRootPart.CFrame = CFrame.new(zCfg.CenterPosition + Vector3.new(0, 4, 0))
+                    end
+                    self:CloseModal()
+                else
+                    remotes.UnlockZoneRequest:FireServer(zId)
+                end
+            end)
+        end
+    end
+    refreshFunctions.Teleport = populate
+end
+
+function UIController:ToggleModal(modalName)
+    if activeModal == modalName then
+        self:CloseModal()
+    else
+        self:OpenModal(modalName)
+    end
+end
+
+function UIController:OpenModal(modalName)
+    self:CloseModal()
+    local m = modals[modalName]
+    if m then
+        m.Visible = true
+        activeModal = modalName
+        local refresh = refreshFunctions[modalName]
+        if refresh then refresh() end
+    end
+end
+
+function UIController:CloseModal()
+    if activeModal and modals[activeModal] then
+        modals[activeModal].Visible = false
+    end
+    activeModal = nil
+end
+
+function UIController:RefreshActiveModal(data)
+    if activeModal and refreshFunctions[activeModal] then
+        refreshFunctions[activeModal]()
+    end
+end
+
+function UIController:UpdateHUD(data)
+    if not data then return end
+    
+    if hudElements.Coins then
+        hudElements.Coins.Text = FormatNumber.FormatWithCommas(data.Coins or 0)
+    end
+    if hudElements.Grass then
+        hudElements.Grass.Text = FormatNumber.Format(data.Grass or 0)
+    end
+    if hudElements.Rebirths then
+        hudElements.Rebirths.Text = "Rebirth " .. tostring(data.Rebirths or 0)
+    end
+    
+    local maxCap = self.DataController:GetMaxCapacity()
+    local currentGrass = data.Grass or 0
+    local pct = math.clamp(currentGrass / math.max(maxCap, 1), 0, 1)
+    
+    if hudElements.CapacityFill then
+        hudElements.CapacityFill.Size = UDim2.new(pct, 0, 1, 0)
+        hudElements.CapacityFill.BackgroundColor3 = (pct >= 0.9) and COLOR_RED or COLOR_ACCENT
+    end
+    
+    if hudElements.CapacityText then
+        hudElements.CapacityText.Text = string.format("🎒 %s / %s Grass", FormatNumber.Format(currentGrass), FormatNumber.Format(maxCap))
+    end
+    
+    local toolCfg = GameConfig.Tools[data.EquippedTool or 1]
+    if hudElements.ToolLabel and toolCfg then
+        hudElements.ToolLabel.Text = "Equipped: " .. toolCfg.Name
+    end
+end
+
+function UIController:BuildToastContainer(parent)
+    local toast = Instance.new("Frame")
+    toast.Name = "Toast"
+    toast.Size = UDim2.new(0, 360, 0, 48)
+    toast.Position = UDim2.new(0.5, -180, 0, -60)
+    toast.BackgroundColor3 = COLOR_BG
+    toast.Visible = false
+    roundCorner(toast, 12)
+    addStroke(toast, COLOR_ACCENT, 2)
+    toast.Parent = parent
+    
+    local lbl = Instance.new("TextLabel")
+    lbl.Name = "Text"
+    lbl.Size = UDim2.new(1, -20, 1, 0)
+    lbl.Position = UDim2.new(0, 10, 0, 0)
+    lbl.BackgroundTransparency = 1
+    lbl.Font = Enum.Font.FredokaOne
+    lbl.TextScaled = true
+    lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    lbl.Parent = toast
+    self.ToastFrame = toast
+    self.ToastLabel = lbl
+end
+
+function UIController:ShowToast(text, color)
+    if not self.ToastFrame then return end
+    self.ToastLabel.Text = text
+    self.ToastLabel.TextColor3 = color or Color3.fromRGB(255, 255, 255)
+    self.ToastFrame.Visible = true
+    self.ToastFrame.Position = UDim2.new(0.5, -180, 0, -60)
+    
+    local slideDown = TweenService:Create(self.ToastFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.5, -180, 0, 78)
+    })
+    slideDown:Play()
+    
+    task.delay(2.2, function()
+        if self.ToastFrame and self.ToastFrame.Visible then
+            local slideUp = TweenService:Create(self.ToastFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Position = UDim2.new(0.5, -180, 0, -60)
+            })
+            slideUp:Play()
+            slideUp.Completed:Connect(function()
+                self.ToastFrame.Visible = false
+            end)
+        end
+    end)
+end
+
+function UIController:SetupKioskDetection()
+    task.spawn(function()
+        local hub = Workspace:WaitForChild("Map"):WaitForChild("Hub")
+        while true do
+            task.wait(0.5)
+            if player and player.Character then
+                local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    for _, model in ipairs(hub:GetChildren()) do
+                        local trig = model:FindFirstChild("Trigger")
+                        if trig then
+                            local tag = trig:GetAttribute("KioskTag")
+                            local dist = (hrp.Position - trig.Position).Magnitude
+                            if dist < 6 and tag then
+                                if activeModal ~= tag then
+                                    self:OpenModal(tag)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end)
+end
+
+return UIController
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

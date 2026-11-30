@@ -1,6 +1,7 @@
 # Roblox & Rojo binaries and builds
 *.rbxl
 *.rbxlx
+!LawnLegends.rbxlx
 *.rbxm
 *.rbxmx
 

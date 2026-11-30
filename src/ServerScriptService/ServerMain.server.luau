@@ -2,6 +2,18 @@ local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
 local services = ServerScriptService:WaitForChild("Services")
 
+-- 1. Core Foundation Services (Network, Assets, Map & Atmosphere)
+local NetworkService = require(services:WaitForChild("NetworkService"))
+local AssetBuilderService = require(services:WaitForChild("AssetBuilderService"))
+local MapService = require(services:WaitForChild("MapService"))
+local AtmosphereService = require(services:WaitForChild("AtmosphereService"))
+
+NetworkService:Init()
+AssetBuilderService:Init()
+MapService:Init()
+AtmosphereService:Init()
+
+-- 2. Gameplay Services
 local DataService = require(services:WaitForChild("DataService"))
 local EquipmentService = require(services:WaitForChild("EquipmentService"))
 local QuestService = require(services:WaitForChild("QuestService"))
@@ -15,7 +27,7 @@ local DailyRewardService = require(services:WaitForChild("DailyRewardService"))
 local RebirthService = require(services:WaitForChild("RebirthService"))
 local LeaderboardService = require(services:WaitForChild("LeaderboardService"))
 
--- Initialize all services
+-- Initialize all gameplay services
 QuestService:Init()
 GrassService:Init()
 SellingService:Init()
@@ -27,7 +39,7 @@ DailyRewardService:Init()
 RebirthService:Init()
 LeaderboardService:Init()
 
-print("[ServerMain] All 12 Lawn Legends Services initialized successfully!")
+print("[ServerMain] All 16 Lawn Legends Core & Gameplay Services initialized successfully!")
 
 local function onPlayerAdded(player)
     local data = DataService:Load(player)
